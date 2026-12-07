@@ -19,6 +19,7 @@ import pt.clinic.scheduler.dto.BookingResponse;
 import pt.clinic.scheduler.dto.CreateBookingRequest;
 import pt.clinic.scheduler.dto.MonthlyAvailabilityResponse;
 import pt.clinic.scheduler.execution.NodeTaskExecutor;
+import pt.clinic.scheduler.execution.NodeTaskExecutor.TaskType;
 import pt.clinic.scheduler.service.AvailabilityService;
 import pt.clinic.scheduler.service.BookingService;
 
@@ -55,6 +56,7 @@ public class BookingController {
             Long professionalId) {
 
         return nodeTaskExecutor.submit(
+                TaskType.AVAILABILITY,
                 () -> availabilityService.getMonthlyAvailability(
                         serviceId,
                         month,
@@ -66,7 +68,9 @@ public class BookingController {
             @Valid @RequestBody CreateBookingRequest request) {
 
         return nodeTaskExecutor
-                .submit(() -> bookingService.createBooking(request))
+                .submit(
+                        TaskType.BOOKING,
+                        () -> bookingService.createBooking(request))
                 .thenApply(response ->
                         ResponseEntity
                                 .status(HttpStatus.CREATED)

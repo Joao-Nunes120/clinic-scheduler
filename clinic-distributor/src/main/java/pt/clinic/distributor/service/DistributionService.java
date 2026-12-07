@@ -138,7 +138,7 @@ public class DistributionService {
             double averageDecisionMs
     ) {
     }
-    
+
     public List<NodeMetrics> getNodeMetrics() {
         return nodes.stream()
                 .map(node -> new NodeMetrics(
@@ -149,12 +149,25 @@ public class DistributionService {
                 ))
                 .toList();
     }
-    
+
     public record NodeMetrics(
             String id,
             double capacity,
             int pendingRequests,
             long assignedRequests
+    ) {
+    }
+
+    public Configuration getConfiguration() {
+        return new Configuration(
+                policy.getClass().getSimpleName(),
+                executor.getCorePoolSize()
+        );
+    }
+
+    public record Configuration(
+            String policy,
+            int workers
     ) {
     }
 }

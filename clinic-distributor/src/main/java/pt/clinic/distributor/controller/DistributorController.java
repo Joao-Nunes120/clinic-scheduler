@@ -2,6 +2,7 @@ package pt.clinic.distributor.controller;
 
 import java.net.http.HttpResponse;
 import java.time.YearMonth;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -16,7 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.constraints.Positive;
 import pt.clinic.distributor.service.DistributionService;
-import java.util.List;
 
 @RestController
 public class DistributorController {
@@ -68,6 +68,16 @@ public class DistributorController {
         return distributionService.getMetrics();
     }
 
+    @GetMapping("/distributor/nodes")
+    public List<DistributionService.NodeMetrics> getNodeMetrics() {
+        return distributionService.getNodeMetrics();
+    }
+
+    @GetMapping("/distributor/configuration")
+    public DistributionService.Configuration getConfiguration() {
+        return distributionService.getConfiguration();
+    }
+
     private ResponseEntity<String> toResponseEntity(
             HttpResponse<String> nodeResponse
     ) {
@@ -83,10 +93,5 @@ public class DistributorController {
                 .status(nodeResponse.statusCode())
                 .headers(headers)
                 .body(nodeResponse.body());
-    }
-
-    @GetMapping("/distributor/nodes")
-    public List<DistributionService.NodeMetrics> getNodeMetrics() {
-        return distributionService.getNodeMetrics();
     }
 }
