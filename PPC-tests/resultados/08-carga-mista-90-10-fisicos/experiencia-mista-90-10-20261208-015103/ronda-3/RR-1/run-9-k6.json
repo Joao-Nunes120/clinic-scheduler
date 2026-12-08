@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "http_reqs": {
+            "count": 2434,
+            "rate": 53.34752742856877
+        },
+        "http_req_receiving": {
+            "max": 45.3185,
+            "avg": 1.401394371405097,
+            "med": 0.7667999999999999,
+            "p(95)": 4.761454999999992
+        },
+        "iteration_duration": {
+            "avg": 446.3414933442891,
+            "med": 259.3107,
+            "p(95)": 928.7801249999999,
+            "max": 1555.6913
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 928.4052200000001,
+            "max": 1555.6913,
+            "avg": 445.9517101931771,
+            "med": 259.0577
+        },
+        "checks": {
+            "passes": 2434,
+            "fails": 0,
+            "value": 1
+        },
+        "iterations": {
+            "count": 2434,
+            "rate": 53.34752742856877
+        },
+        "reserva_sucesso_ms": {
+            "max": 1555.6913,
+            "avg": 484.06649678714865,
+            "med": 301.6864,
+            "p(95)": 1058.52264
+        },
+        "reservas_conflito": {
+            "count": 1,
+            "rate": 0.02191763657706194
+        },
+        "reservas_tentadas": {
+            "count": 250,
+            "rate": 5.479409144265485
+        },
+        "http_req_duration": {
+            "med": 259.0517,
+            "p(95)": 928.36533,
+            "max": 1555.6913,
+            "avg": 445.8391053410025
+        },
+        "http_req_failed": {
+            "passes": 1,
+            "fails": 2433,
+            "value": 0.0004108463434675431
+        },
+        "http_req_waiting": {
+            "avg": 444.3787504108462,
+            "med": 257.855,
+            "p(95)": 927.3943949999999,
+            "max": 1555.6913
+        },
+        "reservas_criadas": {
+            "count": 249,
+            "rate": 5.457491507688423
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(95)": 0,
+            "max": 27.8364,
+            "avg": 0.14688336072308952
+        },
+        "consulta_sucesso_ms": {
+            "avg": 441.60620567765596,
+            "med": 253.06655,
+            "p(95)": 922.7792249999999,
+            "max": 1214.5645
+        },
+        "data_received": {
+            "count": 73037049,
+            "rate": 1600799.4966430652
+        },
+        "consultas_tentadas": {
+            "count": 2184,
+            "rate": 47.86811828430328
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "p(95)": 0,
+            "max": 0,
+            "avg": 0
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "data_sent": {
+            "count": 312424,
+            "rate": 6847.595689952
+        },
+        "http_req_blocked": {
+            "avg": 0.16113011503697613,
+            "med": 0,
+            "p(95)": 0,
+            "max": 27.8364
+        },
+        "consultas_ok": {
+            "count": 2184,
+            "rate": 47.86811828430328
+        },
+        "http_req_sending": {
+            "avg": 0.058960558751027126,
+            "med": 0,
+            "p(95)": 0.6472549999999999,
+            "max": 1.0964
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 2184,
+                    "fails": 0
+                },
+                "reserva 201 ou 409": {
+                    "fails": 0,
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 250
+                }
+            }
+    }
+}

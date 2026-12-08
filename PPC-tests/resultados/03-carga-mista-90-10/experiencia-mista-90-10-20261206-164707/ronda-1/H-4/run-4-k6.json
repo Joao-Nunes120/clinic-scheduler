@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "reserva_sucesso_ms": {
+            "avg": 72.17455530026115,
+            "med": 76.5816,
+            "p(95)": 112.95553999999998,
+            "max": 360.2779
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "reservas_criadas": {
+            "count": 1915,
+            "rate": 42.49826336339361
+        },
+        "http_req_blocked": {
+            "avg": 0.16017344768866543,
+            "med": 0,
+            "p(95)": 0,
+            "max": 1018.7796
+        },
+        "http_req_connecting": {
+            "avg": 0.1565514972795614,
+            "med": 0,
+            "p(95)": 0,
+            "max": 1018.7796
+        },
+        "iterations": {
+            "count": 24077,
+            "rate": 534.3241185380825
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_waiting": {
+            "avg": 43.69040752170109,
+            "med": 31.5683,
+            "p(95)": 87.85712000000001,
+            "max": 360.2779
+        },
+        "http_req_receiving": {
+            "avg": 0.9156339411056171,
+            "med": 0.4067,
+            "p(95)": 3.56948,
+            "max": 102.9809
+        },
+        "consultas_tentadas": {
+            "count": 21634,
+            "rate": 480.10831833089156
+        },
+        "reservas_tentadas": {
+            "count": 2443,
+            "rate": 54.21580020719091
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 44.28163187396495,
+            "med": 32.3999,
+            "p(95)": 88.23808,
+            "max": 360.2779
+        },
+        "http_req_sending": {
+            "p(95)": 0,
+            "max": 1.5121,
+            "avg": 0.012842800182747015,
+            "med": 0
+        },
+        "data_received": {
+            "count": 586462673,
+            "rate": 13014958.292404067
+        },
+        "data_sent": {
+            "count": 3085414,
+            "rate": 68472.44739274243
+        },
+        "reservas_conflito": {
+            "count": 528,
+            "rate": 11.717536843797298
+        },
+        "checks": {
+            "passes": 24077,
+            "fails": 0,
+            "value": 1
+        },
+        "http_reqs": {
+            "count": 24077,
+            "rate": 534.3241185380825
+        },
+        "http_req_duration": {
+            "avg": 44.61888426298966,
+            "med": 32.6027,
+            "p(95)": 88.63764,
+            "max": 360.2779
+        },
+        "http_req_failed": {
+            "passes": 528,
+            "fails": 23549,
+            "value": 0.021929642397308633
+        },
+        "consultas_ok": {
+            "count": 21634,
+            "rate": 480.10831833089156
+        },
+        "consulta_sucesso_ms": {
+            "max": 306.8522,
+            "avg": 41.812604030692334,
+            "med": 31.49345,
+            "p(95)": 84.86464000000001
+        },
+        "iteration_duration": {
+            "med": 32.8242,
+            "p(95)": 88.97776,
+            "max": 1049.9219,
+            "avg": 44.87916204676657
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 21634,
+                    "fails": 0
+                },
+                "reserva 201 ou 409": {
+                    "fails": 0,
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 2443
+                }
+            }
+    }
+}

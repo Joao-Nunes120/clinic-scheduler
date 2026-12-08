@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "http_reqs": {
+            "count": 26014,
+            "rate": 577.1994706805278
+        },
+        "consultas_ok": {
+            "rate": 287.956282405316,
+            "count": 12978
+        },
+        "consulta_sucesso_ms": {
+            "med": 19.6993,
+            "p(95)": 40.610065,
+            "max": 445.9789,
+            "avg": 22.35600860687329
+        },
+        "reservas_tentadas": {
+            "count": 13036,
+            "rate": 289.2431882752119
+        },
+        "http_req_failed": {
+            "fails": 16530,
+            "passes": 9484,
+            "value": 0.36457292227262245
+        },
+        "reservas_conflito": {
+            "count": 9484,
+            "rate": 210.4312977602109
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "max": 0,
+            "avg": 0,
+            "med": 0
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "vus_max": {
+            "min": 24,
+            "max": 24,
+            "value": 24
+        },
+        "http_req_sending": {
+            "avg": 0.009883347428307845,
+            "med": 0,
+            "p(95)": 0,
+            "max": 1.515
+        },
+        "http_req_receiving": {
+            "med": 0,
+            "p(95)": 0.9762799999999988,
+            "max": 19.3324,
+            "avg": 0.3540236257399875
+        },
+        "data_sent": {
+            "count": 5090638,
+            "rate": 112951.2400640494
+        },
+        "reserva_sucesso_ms": {
+            "avg": 63.780829898648356,
+            "med": 61.99225,
+            "p(95)": 80.69782000000001,
+            "max": 485.9484
+        },
+        "consultas_tentadas": {
+            "count": 12978,
+            "rate": 287.956282405316
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 31.25745840895327,
+            "med": 21.13695,
+            "p(95)": 67.5888,
+            "max": 485.9484
+        },
+        "checks": {
+            "passes": 26014,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "med": 49.60575,
+            "p(95)": 71.11284999999998,
+            "max": 487.761,
+            "avg": 41.53323694164695
+        },
+        "reservas_criadas": {
+            "count": 3552,
+            "rate": 78.81189051500095
+        },
+        "http_req_blocked": {
+            "avg": 0.07459220804182362,
+            "med": 0,
+            "p(95)": 0,
+            "max": 22.8681
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(95)": 0,
+            "max": 22.4137,
+            "avg": 0.07196699085108019
+        },
+        "http_req_duration": {
+            "avg": 41.37450253325133,
+            "med": 49.32895,
+            "p(95)": 70.76116999999999,
+            "max": 487.7644
+        },
+        "http_req_waiting": {
+            "avg": 41.01059556008319,
+            "med": 49.0042,
+            "p(95)": 70.5697,
+            "max": 487.7644
+        },
+        "data_received": {
+            "count": 128095109,
+            "rate": 2842178.4082249757
+        },
+        "iterations": {
+            "count": 26014,
+            "rate": 577.1994706805278
+        }
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 12978,
+                    "fails": 0
+                },
+                "reserva 201 ou 409": {
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 13036,
+                    "fails": 0
+                }
+            },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}

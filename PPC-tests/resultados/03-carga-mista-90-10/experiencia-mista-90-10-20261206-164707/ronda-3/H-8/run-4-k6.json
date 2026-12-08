@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "consulta_sucesso_ms": {
+            "p(95)": 80.15543999999998,
+            "max": 845.3201,
+            "avg": 43.4675168827412,
+            "med": 37.3788
+        },
+        "reservas_criadas": {
+            "count": 1868,
+            "rate": 41.45912634177369
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "reservas_tentadas": {
+            "rate": 51.18027052683625,
+            "count": 2306
+        },
+        "http_req_duration": {
+            "avg": 46.612536278464425,
+            "med": 39.618,
+            "p(95)": 86.20720999999999,
+            "max": 845.3201
+        },
+        "http_req_blocked": {
+            "avg": 0.14865575363261768,
+            "med": 0,
+            "p(95)": 0,
+            "max": 38.6661
+        },
+        "reservas_conflito": {
+            "count": 438,
+            "rate": 9.721144185062567
+        },
+        "consultas_ok": {
+            "rate": 460.5114627759434,
+            "count": 20749
+        },
+        "data_received": {
+            "count": 547910351,
+            "rate": 12160537.72273799
+        },
+        "http_req_sending": {
+            "avg": 0.014612535241813041,
+            "med": 0,
+            "p(95)": 0,
+            "max": 1.5177
+        },
+        "reserva_sucesso_ms": {
+            "max": 811.5259,
+            "avg": 76.31988062098486,
+            "med": 75.6965,
+            "p(95)": 105.482035
+        },
+        "iterations": {
+            "count": 23055,
+            "rate": 511.69173330277965
+        },
+        "http_req_waiting": {
+            "avg": 45.39935207980914,
+            "med": 38.065,
+            "p(95)": 85.49289,
+            "max": 811.5259
+        },
+        "http_req_failed": {
+            "fails": 22617,
+            "passes": 438,
+            "value": 0.018998048145738453
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 46.18088361851698,
+            "med": 39.2225,
+            "p(95)": 85.54436,
+            "max": 845.3201
+        },
+        "http_req_connecting": {
+            "max": 38.6661,
+            "avg": 0.1448132812838864,
+            "med": 0,
+            "p(95)": 0
+        },
+        "consultas_tentadas": {
+            "count": 20749,
+            "rate": 460.5114627759434
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "data_sent": {
+            "count": 2948819,
+            "rate": 65447.248115643866
+        },
+        "http_req_receiving": {
+            "p(95)": 4.927239999999997,
+            "max": 758.4595,
+            "avg": 1.1985716634135712,
+            "med": 0.4837
+        },
+        "checks": {
+            "passes": 23055,
+            "fails": 0,
+            "value": 1
+        },
+        "http_reqs": {
+            "count": 23055,
+            "rate": 511.69173330277965
+        },
+        "iteration_duration": {
+            "avg": 46.86919231403159,
+            "med": 39.8218,
+            "p(95)": 86.51634999999999,
+            "max": 845.3114
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 20749,
+                    "fails": 0
+                },
+                "reserva 201 ou 409": {
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 2306,
+                    "fails": 0,
+                    "name": "reserva 201 ou 409"
+                }
+            }
+    }
+}

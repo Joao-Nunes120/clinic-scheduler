@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "http_req_waiting": {
+            "med": 56.1029,
+            "p(95)": 199.68650000000002,
+            "max": 1157.5225,
+            "avg": 83.31533138277165
+        },
+        "vus": {
+            "min": 24,
+            "max": 24,
+            "value": 24
+        },
+        "iterations": {
+            "count": 12851,
+            "rate": 284.87414244426236
+        },
+        "consulta_sucesso_ms": {
+            "avg": 72.23982808971124,
+            "med": 18.7253,
+            "p(95)": 201.857975,
+            "max": 1185.3307
+        },
+        "http_reqs": {
+            "count": 12851,
+            "rate": 284.87414244426236
+        },
+        "http_req_duration": {
+            "avg": 83.90301858999271,
+            "med": 56.3896,
+            "p(95)": 200.13935,
+            "max": 1185.3307
+        },
+        "http_req_receiving": {
+            "p(95)": 1.3251,
+            "max": 476.4524,
+            "avg": 0.5652945529530776,
+            "med": 0.3277
+        },
+        "reservas_criadas": {
+            "count": 3125,
+            "rate": 69.27334021775113
+        },
+        "reservas_tentadas": {
+            "count": 6475,
+            "rate": 143.53436093118034
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "reserva_sucesso_ms": {
+            "med": 61.3483,
+            "p(95)": 201.74429999999992,
+            "max": 1138.2545,
+            "avg": 101.12139753600009
+        },
+        "http_req_connecting": {
+            "max": 14.2698,
+            "avg": 0.0799552797447669,
+            "med": 0,
+            "p(95)": 0
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "data_sent": {
+            "count": 2520736,
+            "rate": 55878.3368086826
+        },
+        "data_received": {
+            "count": 105215823,
+            "rate": 2332368.480950299
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 81.7393444058521,
+            "med": 55.9816,
+            "p(95)": 201.8136,
+            "max": 1185.3307
+        },
+        "consultas_ok": {
+            "rate": 141.339781513082,
+            "count": 6376
+        },
+        "http_req_blocked": {
+            "avg": 0.08595060306590922,
+            "med": 0,
+            "p(95)": 0,
+            "max": 14.2698
+        },
+        "consultas_tentadas": {
+            "count": 6376,
+            "rate": 141.339781513082
+        },
+        "http_req_sending": {
+            "p(95)": 0,
+            "max": 1.5825,
+            "avg": 0.022392654268150358,
+            "med": 0
+        },
+        "reservas_conflito": {
+            "count": 3350,
+            "rate": 74.26102071342922
+        },
+        "http_req_failed": {
+            "passes": 3350,
+            "fails": 9501,
+            "value": 0.260680102715742
+        },
+        "checks": {
+            "passes": 12851,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "max": 1185.3226,
+            "avg": 84.12364543615263,
+            "med": 56.5915,
+            "p(95)": 200.35315
+        }
+    },
+    "root_group": {
+        "checks": {
+            "reserva 201 ou 409": {
+                "name": "reserva 201 ou 409",
+                "path": "::reserva 201 ou 409",
+                "id": "9329a6b8b357df49f95a1bde8204056a",
+                "passes": 6475,
+                "fails": 0
+            },
+            "consulta 200": {
+                "name": "consulta 200",
+                "path": "::consulta 200",
+                "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                "passes": 6376,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    }
+}

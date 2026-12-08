@@ -1,0 +1,152 @@
+{
+    "root_group": {
+        "checks": {
+            "consulta 200": {
+                "passes": 1057,
+                "fails": 0,
+                "name": "consulta 200",
+                "path": "::consulta 200",
+                "id": "e2e6b2a834c6f21c5b28a1241f1bf894"
+            },
+            "reserva 201 ou 409": {
+                "name": "reserva 201 ou 409",
+                "path": "::reserva 201 ou 409",
+                "id": "9329a6b8b357df49f95a1bde8204056a",
+                "passes": 1095,
+                "fails": 3
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    },
+    "metrics": {
+        "http_req_waiting": {
+            "avg": 502.4778925290006,
+            "med": 485.9107,
+            "p(95)": 684.9544599999999,
+            "max": 2119.7768
+        },
+        "vus_max": {
+            "max": 24,
+            "value": 24,
+            "min": 24
+        },
+        "reservas_outros_erros": {
+            "count": 3,
+            "rate": 0.06588979899490997
+        },
+        "consultas_tentadas": {
+            "count": 1057,
+            "rate": 23.215172512539947
+        },
+        "http_req_connecting": {
+            "avg": 0.14868227378190252,
+            "med": 0,
+            "p(95)": 0,
+            "max": 28.9769
+        },
+        "iterations": {
+            "count": 2155,
+            "rate": 47.330838944677
+        },
+        "http_req_receiving": {
+            "avg": 1.0279587006960558,
+            "med": 0.6122,
+            "p(95)": 3.799159999999999,
+            "max": 102.3073
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 504.0739970235236,
+            "med": 486.7224,
+            "p(95)": 688.2052899999998,
+            "max": 2119.7768
+        },
+        "checks": {
+            "passes": 2152,
+            "fails": 3,
+            "value": 0.9986078886310905
+        },
+        "data_sent": {
+            "count": 424767,
+            "rate": 9329.27074989031
+        },
+        "vus": {
+            "min": 24,
+            "max": 24,
+            "value": 24
+        },
+        "iteration_duration": {
+            "max": 2132.3689,
+            "avg": 504.0729624129931,
+            "med": 487.3224,
+            "p(95)": 686.9409599999999
+        },
+        "reserva_sucesso_ms": {
+            "med": 522.4219,
+            "p(95)": 725.8849,
+            "max": 2119.7768,
+            "avg": 540.2084955165692
+        },
+        "http_req_failed": {
+            "passes": 72,
+            "fails": 2083,
+            "value": 0.03341067285382831
+        },
+        "http_reqs": {
+            "count": 2155,
+            "rate": 47.330838944677
+        },
+        "http_req_sending": {
+            "avg": 0.05816092807424592,
+            "med": 0,
+            "p(95)": 0.6417499999999999,
+            "max": 1.0517
+        },
+        "data_received": {
+            "count": 32217739,
+            "rate": 707606.7822601573
+        },
+        "reservas_conflito": {
+            "count": 69,
+            "rate": 1.5154653768829296
+        },
+        "consulta_sucesso_ms": {
+            "avg": 468.99926149479677,
+            "med": 460.4821,
+            "p(95)": 608.7871199999997,
+            "max": 1883.1667
+        },
+        "reservas_tentadas": {
+            "count": 1098,
+            "rate": 24.11566643213705
+        },
+        "http_req_duration": {
+            "avg": 503.56401215777237,
+            "med": 486.7645,
+            "p(95)": 685.96039,
+            "max": 2119.7768
+        },
+        "reservas_criadas": {
+            "rate": 22.534311256259212,
+            "count": 1026
+        },
+        "consultas_ok": {
+            "count": 1057,
+            "rate": 23.215172512539947
+        },
+        "http_req_blocked": {
+            "max": 28.9769,
+            "avg": 0.16425689095127619,
+            "med": 0,
+            "p(95)": 0
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        }
+    }
+}

@@ -1,0 +1,148 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "passes": 2243,
+                    "fails": 0,
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894"
+                },
+                "reserva 201 ou 409": {
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 274,
+                    "fails": 1
+                }
+            }
+    },
+    "metrics": {
+        "data_received": {
+            "count": 74693015,
+            "rate": 1644220.5717943024
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 2252.7815,
+            "avg": 430.5322831545492,
+            "med": 418.1502,
+            "p(95)": 557.5076599999998
+        },
+        "data_sent": {
+            "count": 325973,
+            "rate": 7175.657756612236
+        },
+        "http_req_sending": {
+            "avg": 0.054071763304209694,
+            "med": 0,
+            "p(95)": 0.6272550000000009,
+            "max": 1.5533
+        },
+        "http_req_blocked": {
+            "avg": 0.20380885623510722,
+            "med": 0,
+            "p(95)": 0,
+            "max": 35.0727
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "max": 35.0727,
+            "avg": 0.18498931691818904,
+            "med": 0
+        },
+        "reservas_criadas": {
+            "count": 274,
+            "rate": 6.031573858300389
+        },
+        "vus_max": {
+            "max": 24,
+            "value": 24,
+            "min": 24
+        },
+        "iteration_duration": {
+            "avg": 430.92430647339023,
+            "med": 418.5449,
+            "p(95)": 559.427585,
+            "max": 2262.542
+        },
+        "reserva_sucesso_ms": {
+            "avg": 484.1015036496353,
+            "med": 453.9612,
+            "p(95)": 673.4264249999995,
+            "max": 1849.6011
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "consultas_tentadas": {
+            "rate": 49.37525607360501,
+            "count": 2243
+        },
+        "consultas_ok": {
+            "count": 2243,
+            "rate": 49.37525607360501
+        },
+        "http_req_duration": {
+            "avg": 430.36893796664026,
+            "med": 418.14605,
+            "p(95)": 557.4420950000001,
+            "max": 2252.7815
+        },
+        "checks": {
+            "passes": 2517,
+            "fails": 1,
+            "value": 0.9996028594122319
+        },
+        "http_reqs": {
+            "count": 2518,
+            "rate": 55.42884297518387
+        },
+        "http_req_waiting": {
+            "avg": 428.86492859412243,
+            "med": 416.55435,
+            "p(95)": 555.750585,
+            "max": 2243.2342
+        },
+        "reservas_outros_erros": {
+            "count": 1,
+            "rate": 0.022013043278468574
+        },
+        "iterations": {
+            "rate": 55.42884297518387,
+            "count": 2518
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_failed": {
+            "passes": 1,
+            "fails": 2517,
+            "value": 0.0003971405877680699
+        },
+        "http_req_receiving": {
+            "avg": 1.4499376092136598,
+            "med": 0.75935,
+            "p(95)": 5.236520000000001,
+            "max": 22.9199
+        },
+        "consulta_sucesso_ms": {
+            "p(95)": 535.78694,
+            "max": 2252.7815,
+            "avg": 423.98838372715096,
+            "med": 414.9758
+        },
+        "reservas_tentadas": {
+            "rate": 6.053586901578858,
+            "count": 275
+        }
+    }
+}

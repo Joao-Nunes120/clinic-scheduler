@@ -1,0 +1,84 @@
+﻿{
+    "instante":  "2026-12-07T06:22:50.4917510+00:00",
+    "distribuidor":  {
+                         "assignedRequests":  43621,
+                         "rejectedRequests":  0,
+                         "queuedRequests":  0,
+                         "averageQueueWaitMs":  0.40503327525733024,
+                         "averageDecisionMs":  0.00065911602209944744
+                     },
+    "nosDistribuidor":  {
+                            "value":  [
+                                          {
+                                              "id":  "node1",
+                                              "capacity":  96.25,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  14541
+                                          },
+                                          {
+                                              "id":  "node2",
+                                              "capacity":  198.97,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  14540
+                                          },
+                                          {
+                                              "id":  "node3",
+                                              "capacity":  367.45,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  14540
+                                          }
+                                      ],
+                            "Count":  3
+                        },
+    "node1":  {
+                  "availability":  {
+                                       "started":  1088,
+                                       "completed":  1088,
+                                       "rejected":  13431,
+                                       "queueWaitNanos":  12111243653508,
+                                       "executionNanos":  496026256904
+                                   },
+                  "booking":  {
+                                  "started":  0,
+                                  "completed":  0,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  0,
+                                  "executionNanos":  0
+                              },
+                  "queuedRequests":  0
+              },
+    "node2":  {
+                  "availability":  {
+                                       "started":  6605,
+                                       "completed":  6605,
+                                       "rejected":  7914,
+                                       "queueWaitNanos":  11097975386456,
+                                       "executionNanos":  465826717227
+                                   },
+                  "booking":  {
+                                  "started":  0,
+                                  "completed":  0,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  0,
+                                  "executionNanos":  0
+                              },
+                  "queuedRequests":  0
+              },
+    "node3":  {
+                  "availability":  {
+                                       "started":  12462,
+                                       "completed":  12462,
+                                       "rejected":  2061,
+                                       "queueWaitNanos":  3373665577209,
+                                       "executionNanos":  223358248492
+                                   },
+                  "booking":  {
+                                  "started":  0,
+                                  "completed":  0,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  0,
+                                  "executionNanos":  0
+                              },
+                  "queuedRequests":  0
+              }
+}

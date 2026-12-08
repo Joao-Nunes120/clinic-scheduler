@@ -1,0 +1,84 @@
+﻿{
+    "instante":  "2026-12-08T19:40:40.8629511+00:00",
+    "distribuidor":  {
+                         "assignedRequests":  123096,
+                         "rejectedRequests":  9,
+                         "queuedRequests":  0,
+                         "averageQueueWaitMs":  0.2418280763631637,
+                         "averageDecisionMs":  0.00036413529277961915
+                     },
+    "nosDistribuidor":  {
+                            "value":  [
+                                          {
+                                              "id":  "node1",
+                                              "capacity":  96.25,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  9045
+                                          },
+                                          {
+                                              "id":  "node2",
+                                              "capacity":  198.97,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  28012
+                                          },
+                                          {
+                                              "id":  "node3",
+                                              "capacity":  367.45,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  86039
+                                          }
+                                      ],
+                            "Count":  3
+                        },
+    "node1":  {
+                  "availability":  {
+                                       "started":  9045,
+                                       "completed":  9045,
+                                       "rejected":  0,
+                                       "queueWaitNanos":  4620055825935,
+                                       "executionNanos":  791161808171
+                                   },
+                  "booking":  {
+                                  "started":  0,
+                                  "completed":  0,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  0,
+                                  "executionNanos":  0
+                              },
+                  "queuedRequests":  0
+              },
+    "node2":  {
+                  "availability":  {
+                                       "started":  26699,
+                                       "completed":  26699,
+                                       "rejected":  1313,
+                                       "queueWaitNanos":  9535338023124,
+                                       "executionNanos":  812098930577
+                                   },
+                  "booking":  {
+                                  "started":  0,
+                                  "completed":  0,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  0,
+                                  "executionNanos":  0
+                              },
+                  "queuedRequests":  0
+              },
+    "node3":  {
+                  "availability":  {
+                                       "started":  52747,
+                                       "completed":  52747,
+                                       "rejected":  33292,
+                                       "queueWaitNanos":  15610961315503,
+                                       "executionNanos":  828565947207
+                                   },
+                  "booking":  {
+                                  "started":  0,
+                                  "completed":  0,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  0,
+                                  "executionNanos":  0
+                              },
+                  "queuedRequests":  0
+              }
+}

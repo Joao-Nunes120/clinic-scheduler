@@ -1,0 +1,84 @@
+﻿{
+    "instante":  "2026-12-06T23:01:41.9045225+00:00",
+    "distribuidor":  {
+                         "assignedRequests":  120770,
+                         "rejectedRequests":  0,
+                         "queuedRequests":  0,
+                         "averageQueueWaitMs":  0.02959922000496812,
+                         "averageDecisionMs":  0.00055930529104910155
+                     },
+    "nosDistribuidor":  {
+                            "value":  [
+                                          {
+                                              "id":  "node1",
+                                              "capacity":  96.25,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  15950
+                                          },
+                                          {
+                                              "id":  "node2",
+                                              "capacity":  198.97,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  33791
+                                          },
+                                          {
+                                              "id":  "node3",
+                                              "capacity":  367.45,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  71029
+                                          }
+                                      ],
+                            "Count":  3
+                        },
+    "node1":  {
+                  "availability":  {
+                                       "started":  799306,
+                                       "completed":  799306,
+                                       "rejected":  0,
+                                       "queueWaitNanos":  22092860290316,
+                                       "executionNanos":  21296715400567
+                                   },
+                  "booking":  {
+                                  "started":  306979,
+                                  "completed":  306979,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  7581542355881,
+                                  "executionNanos":  4766401459723
+                              },
+                  "queuedRequests":  0
+              },
+    "node2":  {
+                  "availability":  {
+                                       "started":  1470450,
+                                       "completed":  1470450,
+                                       "rejected":  0,
+                                       "queueWaitNanos":  3964631741119,
+                                       "executionNanos":  26757611769820
+                                   },
+                  "booking":  {
+                                  "started":  557669,
+                                  "completed":  557669,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  1015466688640,
+                                  "executionNanos":  5244656626866
+                              },
+                  "queuedRequests":  0
+              },
+    "node3":  {
+                  "availability":  {
+                                       "started":  2925742,
+                                       "completed":  2925742,
+                                       "rejected":  0,
+                                       "queueWaitNanos":  22785025177999,
+                                       "executionNanos":  32272375998371
+                                   },
+                  "booking":  {
+                                  "started":  1080654,
+                                  "completed":  1080654,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  3362522554513,
+                                  "executionNanos":  7944488901088
+                              },
+                  "queuedRequests":  0
+              }
+}

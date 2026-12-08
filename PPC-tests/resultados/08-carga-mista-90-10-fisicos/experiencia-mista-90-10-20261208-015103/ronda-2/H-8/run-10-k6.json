@@ -1,0 +1,152 @@
+{
+    "metrics": {
+        "checks": {
+            "passes": 2483,
+            "fails": 3,
+            "value": 0.998793242156074
+        },
+        "reserva_sucesso_ms": {
+            "max": 932.5475,
+            "avg": 484.90024054054066,
+            "med": 451.77065,
+            "p(95)": 708.6277299999999
+        },
+        "consulta_sucesso_ms": {
+            "avg": 431.5357085473874,
+            "med": 422.8469,
+            "p(95)": 557.5257100000001,
+            "max": 1310.6162
+        },
+        "http_req_connecting": {
+            "avg": 0.18925551086082057,
+            "med": 0,
+            "p(95)": 0,
+            "max": 16.2462
+        },
+        "reservas_tentadas": {
+            "count": 228,
+            "rate": 5.024704112034047
+        },
+        "http_req_sending": {
+            "max": 1.2859,
+            "avg": 0.05857570394207561,
+            "med": 0,
+            "p(95)": 0.6552
+        },
+        "vus": {
+            "max": 24,
+            "value": 24,
+            "min": 24
+        },
+        "http_req_receiving": {
+            "med": 0.82855,
+            "p(95)": 5.335850000000001,
+            "max": 26.0239,
+            "avg": 1.5375457361222866
+        },
+        "iterations": {
+            "count": 2486,
+            "rate": 54.78690536191509
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "http_req_waiting": {
+            "med": 423.5099,
+            "p(95)": 564.86245,
+            "max": 1299.8049,
+            "avg": 434.1610479082868
+        },
+        "http_req_blocked": {
+            "avg": 0.20340136765888966,
+            "med": 0,
+            "p(95)": 0,
+            "max": 16.2462
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "reservas_conflito": {
+            "count": 3,
+            "rate": 0.06611452778992168
+        },
+        "reservas_criadas": {
+            "rate": 4.892475056454203,
+            "count": 222
+        },
+        "consultas_ok": {
+            "count": 2258,
+            "rate": 49.762201249881045
+        },
+        "http_req_duration": {
+            "avg": 435.7571693483508,
+            "med": 424.69280000000003,
+            "p(95)": 566.1175999999999,
+            "max": 1310.6162
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 1310.6162,
+            "avg": 436.3126948790322,
+            "med": 424.73670000000004,
+            "p(95)": 566.1740299999999
+        },
+        "data_sent": {
+            "count": 314478,
+            "rate": 6930.521490106329
+        },
+        "reservas_outros_erros": {
+            "count": 3,
+            "rate": 0.06611452778992168
+        },
+        "consultas_tentadas": {
+            "count": 2258,
+            "rate": 49.762201249881045
+        },
+        "data_received": {
+            "count": 75790919,
+            "rate": 1670293.6068164008
+        },
+        "http_req_failed": {
+            "passes": 6,
+            "fails": 2480,
+            "value": 0.002413515687851971
+        },
+        "http_reqs": {
+            "count": 2486,
+            "rate": 54.78690536191509
+        },
+        "iteration_duration": {
+            "p(95)": 567.04065,
+            "max": 1320.8048,
+            "avg": 436.31729155269477,
+            "med": 425.01955
+        }
+    },
+    "root_group": {
+        "checks": {
+            "reserva 201 ou 409": {
+                "path": "::reserva 201 ou 409",
+                "id": "9329a6b8b357df49f95a1bde8204056a",
+                "passes": 225,
+                "fails": 3,
+                "name": "reserva 201 ou 409"
+            },
+            "consulta 200": {
+                "path": "::consulta 200",
+                "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                "passes": 2258,
+                "fails": 0,
+                "name": "consulta 200"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    }
+}

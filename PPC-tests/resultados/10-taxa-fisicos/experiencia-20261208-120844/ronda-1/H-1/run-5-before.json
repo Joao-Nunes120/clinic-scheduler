@@ -1,0 +1,84 @@
+﻿{
+    "instante":  "2026-12-08T12:48:47.7199978+00:00",
+    "distribuidor":  {
+                         "assignedRequests":  19963,
+                         "rejectedRequests":  0,
+                         "queuedRequests":  0,
+                         "averageQueueWaitMs":  0.02101185693533036,
+                         "averageDecisionMs":  0.0011706507038020339
+                     },
+    "nosDistribuidor":  {
+                            "value":  [
+                                          {
+                                              "id":  "node1",
+                                              "capacity":  26.679,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  5550
+                                          },
+                                          {
+                                              "id":  "node2",
+                                              "capacity":  23.489,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  4980
+                                          },
+                                          {
+                                              "id":  "node3",
+                                              "capacity":  27.37,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  9433
+                                          }
+                                      ],
+                            "Count":  3
+                        },
+    "node1":  {
+                  "availability":  {
+                                       "started":  415589,
+                                       "completed":  415589,
+                                       "rejected":  3248,
+                                       "queueWaitNanos":  214770657859039,
+                                       "executionNanos":  89319367291217
+                                   },
+                  "booking":  {
+                                  "started":  92682,
+                                  "completed":  92682,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  15220499948900,
+                                  "executionNanos":  23705208050200
+                              },
+                  "queuedRequests":  0
+              },
+    "node2":  {
+                  "availability":  {
+                                       "started":  393029,
+                                       "completed":  393029,
+                                       "rejected":  3220,
+                                       "queueWaitNanos":  213283262132931,
+                                       "executionNanos":  90260958334575
+                                   },
+                  "booking":  {
+                                  "started":  84838,
+                                  "completed":  84838,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  22066428359577,
+                                  "executionNanos":  24293185049269
+                              },
+                  "queuedRequests":  0
+              },
+    "node3":  {
+                  "availability":  {
+                                       "started":  39429,
+                                       "completed":  39429,
+                                       "rejected":  28777,
+                                       "queueWaitNanos":  152978409855844,
+                                       "executionNanos":  9367907415627
+                                   },
+                  "booking":  {
+                                  "started":  0,
+                                  "completed":  0,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  0,
+                                  "executionNanos":  0
+                              },
+                  "queuedRequests":  0
+              }
+}

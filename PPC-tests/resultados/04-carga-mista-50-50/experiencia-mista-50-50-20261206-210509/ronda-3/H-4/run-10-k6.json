@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "http_req_receiving": {
+            "avg": 0.3458256438059108,
+            "med": 0,
+            "p(95)": 0.9739,
+            "max": 16.9494
+        },
+        "iterations": {
+            "count": 25823,
+            "rate": 572.4226204342015
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_duration": {
+            "p(95)": 72.7225,
+            "max": 341.8559,
+            "avg": 41.718752503582,
+            "med": 51.0402
+        },
+        "reserva_sucesso_ms": {
+            "avg": 62.86730162967142,
+            "med": 61.8929,
+            "p(95)": 78.84577999999999,
+            "max": 341.8559
+        },
+        "http_req_waiting": {
+            "max": 340.9813,
+            "avg": 41.362756015954716,
+            "med": 50.7124,
+            "p(95)": 72.37058
+        },
+        "http_req_connecting": {
+            "avg": 0.07088687604073887,
+            "med": 0,
+            "p(95)": 0,
+            "max": 13.4547
+        },
+        "consultas_ok": {
+            "count": 12842,
+            "rate": 284.6706924685751
+        },
+        "vus_max": {
+            "min": 24,
+            "max": 24,
+            "value": 24
+        },
+        "data_received": {
+            "count": 128379856,
+            "rate": 2845817.046140473
+        },
+        "reservas_conflito": {
+            "count": 9422,
+            "rate": 208.85899894400518
+        },
+        "checks": {
+            "passes": 25823,
+            "fails": 0,
+            "value": 1
+        },
+        "data_sent": {
+            "count": 5060142,
+            "rate": 112168.9866943872
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 341.8559,
+            "avg": 31.329888567770116,
+            "med": 20.912,
+            "p(95)": 67.9026
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "p(95)": 0,
+            "max": 13.4547,
+            "avg": 0.07327827518104017
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "http_req_failed": {
+            "passes": 9422,
+            "fails": 16401,
+            "value": 0.36486852805638387
+        },
+        "consulta_sucesso_ms": {
+            "max": 289.6046,
+            "avg": 22.589688202772205,
+            "med": 19.457749999999997,
+            "p(95)": 41.49396
+        },
+        "iteration_duration": {
+            "avg": 41.87662672423827,
+            "med": 51.1334,
+            "p(95)": 73.08133999999995,
+            "max": 341.8536
+        },
+        "consultas_tentadas": {
+            "count": 12842,
+            "rate": 284.6706924685751
+        },
+        "http_reqs": {
+            "count": 25823,
+            "rate": 572.4226204342015
+        },
+        "reservas_tentadas": {
+            "rate": 287.75192796562635,
+            "count": 12981
+        },
+        "http_req_sending": {
+            "max": 1.5768,
+            "avg": 0.010170843821399525,
+            "med": 0,
+            "p(95)": 0
+        },
+        "reservas_criadas": {
+            "count": 3559,
+            "rate": 78.89292902162114
+        }
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 12842,
+                    "fails": 0,
+                    "name": "consulta 200",
+                    "path": "::consulta 200"
+                },
+                "reserva 201 ou 409": {
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 12981,
+                    "fails": 0,
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409"
+                }
+            },
+        "name": "",
+        "path": ""
+    }
+}

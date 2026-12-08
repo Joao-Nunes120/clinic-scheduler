@@ -1,0 +1,148 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 21819,
+                    "fails": 0,
+                    "name": "consulta 200",
+                    "path": "::consulta 200"
+                },
+                "reserva 201 ou 409": {
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 2428,
+                    "fails": 0
+                }
+            }
+    },
+    "metrics": {
+        "consultas_tentadas": {
+            "count": 21819,
+            "rate": 484.1937696731181
+        },
+        "checks": {
+            "passes": 24247,
+            "fails": 0,
+            "value": 1
+        },
+        "data_sent": {
+            "count": 3101749,
+            "rate": 68832.09775378452
+        },
+        "reservas_criadas": {
+            "count": 1951,
+            "rate": 43.29538680197321
+        },
+        "http_req_failed": {
+            "passes": 477,
+            "fails": 23770,
+            "value": 0.019672536808677362
+        },
+        "reserva_sucesso_ms": {
+            "p(95)": 107.65905000000001,
+            "max": 393.4549,
+            "avg": 71.89429015889283,
+            "med": 75.4087
+        },
+        "reservas_tentadas": {
+            "count": 2428,
+            "rate": 53.880676143101454
+        },
+        "consulta_sucesso_ms": {
+            "avg": 41.40790454649635,
+            "med": 31.8292,
+            "p(95)": 83.6021,
+            "max": 337.5614
+        },
+        "vus_max": {
+            "min": 24,
+            "max": 24,
+            "value": 24
+        },
+        "reservas_conflito": {
+            "count": 477,
+            "rate": 10.585289341128252
+        },
+        "http_req_blocked": {
+            "max": 131.4972,
+            "avg": 0.1257022394523033,
+            "med": 0,
+            "p(95)": 0
+        },
+        "iteration_duration": {
+            "avg": 44.56042813543935,
+            "med": 33.0963,
+            "p(95)": 88.09256,
+            "max": 394.6262
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "max": 131.4972,
+            "avg": 0.1229551573390522,
+            "med": 0
+        },
+        "http_req_waiting": {
+            "avg": 43.391012228316754,
+            "med": 31.8606,
+            "p(95)": 87.18537,
+            "max": 393.4549
+        },
+        "http_reqs": {
+            "count": 24247,
+            "rate": 538.0744458162195
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 43.91017372318056,
+            "med": 32.75425,
+            "p(95)": 87.24358,
+            "max": 393.4549
+        },
+        "http_req_receiving": {
+            "avg": 0.9544709283622772,
+            "med": 0.3885,
+            "p(95)": 3.8716,
+            "max": 130.0106
+        },
+        "http_req_duration": {
+            "p(95)": 87.8839,
+            "max": 393.4549,
+            "avg": 44.35519095145803,
+            "med": 32.9861
+        },
+        "http_req_sending": {
+            "avg": 0.009707794778735507,
+            "med": 0,
+            "p(95)": 0,
+            "max": 1.5156
+        },
+        "consultas_ok": {
+            "rate": 484.1937696731181,
+            "count": 21819
+        },
+        "data_received": {
+            "count": 597285808,
+            "rate": 13254597.68769303
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "max": 0,
+            "avg": 0,
+            "med": 0
+        },
+        "iterations": {
+            "count": 24247,
+            "rate": 538.0744458162195
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        }
+    }
+}

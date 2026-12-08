@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 443.7550419262292,
+            "med": 270.15665,
+            "p(95)": 884.596845,
+            "max": 1347.6176
+        },
+        "http_req_receiving": {
+            "avg": 1.5343205894392153,
+            "med": 0.8404,
+            "p(95)": 4.985880000000002,
+            "max": 27.6025
+        },
+        "http_req_failed": {
+            "fails": 2440,
+            "passes": 3,
+            "value": 0.0012279983626688497
+        },
+        "http_req_sending": {
+            "avg": 0.061683258288988956,
+            "med": 0,
+            "p(95)": 0.6559600000000002,
+            "max": 1.6628
+        },
+        "checks": {
+            "passes": 2443,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "avg": 444.3762519033972,
+            "med": 270.4265,
+            "p(95)": 884.67123,
+            "max": 1347.6174
+        },
+        "reservas_tentadas": {
+            "count": 215,
+            "rate": 4.7246337638058495
+        },
+        "consultas_ok": {
+            "count": 2228,
+            "rate": 48.96039081748573
+        },
+        "consulta_sucesso_ms": {
+            "med": 267.1345,
+            "p(95)": 883.839225,
+            "max": 1347.6176,
+            "avg": 443.550300314183
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "reservas_conflito": {
+            "count": 3,
+            "rate": 0.06592512228566301
+        },
+        "http_req_waiting": {
+            "avg": 442.24158833401583,
+            "med": 268.8604,
+            "p(95)": 883.31862,
+            "max": 1334.7054
+        },
+        "http_reqs": {
+            "count": 2443,
+            "rate": 53.685024581291586
+        },
+        "iterations": {
+            "count": 2443,
+            "rate": 53.685024581291586
+        },
+        "http_req_duration": {
+            "p(95)": 884.58416,
+            "max": 1347.6176,
+            "avg": 443.83759218174345,
+            "med": 270.2636
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "max": 0,
+            "avg": 0,
+            "med": 0
+        },
+        "data_sent": {
+            "count": 307508,
+            "rate": 6757.500834606554
+        },
+        "http_req_connecting": {
+            "avg": 0.16943974621367178,
+            "med": 0,
+            "p(95)": 0,
+            "max": 13.9487
+        },
+        "data_received": {
+            "count": 75020891,
+            "rate": 1648587.137718132
+        },
+        "reservas_criadas": {
+            "count": 212,
+            "rate": 4.658708641520186
+        },
+        "http_req_blocked": {
+            "avg": 0.18460794105607864,
+            "med": 0,
+            "p(95)": 0,
+            "max": 13.9487
+        },
+        "consultas_tentadas": {
+            "count": 2228,
+            "rate": 48.96039081748573
+        },
+        "reserva_sucesso_ms": {
+            "avg": 445.9067603773586,
+            "med": 288.36265000000003,
+            "p(95)": 899.095745,
+            "max": 1172.9885
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 2228,
+                    "fails": 0
+                },
+                "reserva 201 ou 409": {
+                    "passes": 215,
+                    "fails": 0,
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a"
+                }
+            }
+    }
+}

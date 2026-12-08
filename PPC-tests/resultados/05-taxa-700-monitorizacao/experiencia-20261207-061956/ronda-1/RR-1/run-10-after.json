@@ -1,0 +1,84 @@
+﻿{
+    "instante":  "2026-12-07T06:35:15.1105647+00:00",
+    "distribuidor":  {
+                         "assignedRequests":  175716,
+                         "rejectedRequests":  0,
+                         "queuedRequests":  0,
+                         "averageQueueWaitMs":  0.14804289267909582,
+                         "averageDecisionMs":  0.00036982461471920603
+                     },
+    "nosDistribuidor":  {
+                            "value":  [
+                                          {
+                                              "id":  "node1",
+                                              "capacity":  96.25,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  58572
+                                          },
+                                          {
+                                              "id":  "node2",
+                                              "capacity":  198.97,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  58572
+                                          },
+                                          {
+                                              "id":  "node3",
+                                              "capacity":  367.45,
+                                              "pendingRequests":  0,
+                                              "assignedRequests":  58572
+                                          }
+                                      ],
+                            "Count":  3
+                        },
+    "node1":  {
+                  "availability":  {
+                                       "started":  32028,
+                                       "completed":  32024,
+                                       "rejected":  24453,
+                                       "queueWaitNanos":  48023576218827,
+                                       "executionNanos":  2294409775807
+                                   },
+                  "booking":  {
+                                  "started":  0,
+                                  "completed":  0,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  0,
+                                  "executionNanos":  0
+                              },
+                  "queuedRequests":  91
+              },
+    "node2":  {
+                  "availability":  {
+                                       "started":  49952,
+                                       "completed":  49952,
+                                       "rejected":  8279,
+                                       "queueWaitNanos":  20318349761285,
+                                       "executionNanos":  1261178431296
+                                   },
+                  "booking":  {
+                                  "started":  0,
+                                  "completed":  0,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  0,
+                                  "executionNanos":  0
+                              },
+                  "queuedRequests":  0
+              },
+    "node3":  {
+                  "availability":  {
+                                       "started":  54190,
+                                       "completed":  54190,
+                                       "rejected":  4116,
+                                       "queueWaitNanos":  4230750081575,
+                                       "executionNanos":  539880911952
+                                   },
+                  "booking":  {
+                                  "started":  0,
+                                  "completed":  0,
+                                  "rejected":  0,
+                                  "queueWaitNanos":  0,
+                                  "executionNanos":  0
+                              },
+                  "queuedRequests":  0
+              }
+}

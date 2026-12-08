@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "http_req_waiting": {
+            "avg": 42.75357757615028,
+            "med": 31.188850000000002,
+            "p(95)": 85.60996499999999,
+            "max": 403.7906
+        },
+        "data_received": {
+            "count": 591468078,
+            "rate": 13126617.08288278
+        },
+        "iterations": {
+            "count": 24688,
+            "rate": 547.9077140359384
+        },
+        "reserva_sucesso_ms": {
+            "p(95)": 101.32370999999996,
+            "max": 142.9461,
+            "avg": 66.20718113682086,
+            "med": 73.62525
+        },
+        "reservas_tentadas": {
+            "count": 2506,
+            "rate": 55.61636144580613
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_receiving": {
+            "p(95)": 3.2861849999999984,
+            "max": 55.4195,
+            "avg": 0.8164188431626731,
+            "med": 0.3957
+        },
+        "reservas_criadas": {
+            "count": 1988,
+            "rate": 44.12024204080709
+        },
+        "http_req_duration": {
+            "p(95)": 86.38170499999998,
+            "max": 406.2396,
+            "avg": 43.57992090489275,
+            "med": 32.1208
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 31.932850000000002,
+            "p(95)": 85.9431,
+            "max": 406.2396,
+            "avg": 43.21928094331778
+        },
+        "iteration_duration": {
+            "max": 406.2261,
+            "avg": 43.76562970674004,
+            "med": 32.282650000000004,
+            "p(95)": 86.53251999999999
+        },
+        "http_reqs": {
+            "count": 24688,
+            "rate": 547.9077140359384
+        },
+        "http_req_blocked": {
+            "avg": 0.10293668583927411,
+            "med": 0,
+            "p(95)": 0,
+            "max": 76.4897
+        },
+        "consultas_ok": {
+            "count": 22182,
+            "rate": 492.29135259013225
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "http_req_sending": {
+            "avg": 0.00992448558003888,
+            "med": 0,
+            "p(95)": 0,
+            "max": 1.5966
+        },
+        "reservas_conflito": {
+            "count": 518,
+            "rate": 11.496119404999032
+        },
+        "consultas_tentadas": {
+            "count": 22182,
+            "rate": 492.29135259013225
+        },
+        "consulta_sucesso_ms": {
+            "p(95)": 83.668525,
+            "max": 406.2396,
+            "avg": 41.15905438193104,
+            "med": 31.02955
+        },
+        "data_sent": {
+            "rate": 70216.9213423304,
+            "count": 3163882
+        },
+        "http_req_failed": {
+            "passes": 518,
+            "fails": 24170,
+            "value": 0.020981853532080364
+        },
+        "checks": {
+            "passes": 24688,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_connecting": {
+            "avg": 0.10033158214517172,
+            "med": 0,
+            "p(95)": 0,
+            "max": 76.4897
+        }
+    },
+    "root_group": {
+        "checks": {
+            "consulta 200": {
+                "path": "::consulta 200",
+                "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                "passes": 22182,
+                "fails": 0,
+                "name": "consulta 200"
+            },
+            "reserva 201 ou 409": {
+                "passes": 2506,
+                "fails": 0,
+                "name": "reserva 201 ou 409",
+                "path": "::reserva 201 ou 409",
+                "id": "9329a6b8b357df49f95a1bde8204056a"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    }
+}

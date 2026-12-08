@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "reservas_conflito": {
+            "count": 533,
+            "rate": 11.821968911216072
+        },
+        "http_req_connecting": {
+            "max": 26.2247,
+            "avg": 0.09455324555045505,
+            "med": 0,
+            "p(95)": 0
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "http_req_blocked": {
+            "avg": 0.09788383264878799,
+            "med": 0,
+            "p(95)": 0,
+            "max": 26.2247
+        },
+        "http_req_receiving": {
+            "avg": 0.8081061286945348,
+            "med": 0.4111,
+            "p(95)": 3.2428749999999993,
+            "max": 26.4371
+        },
+        "iteration_duration": {
+            "avg": 43.515928839494165,
+            "med": 32.2021,
+            "p(95)": 86.232755,
+            "max": 129.0153
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "checks": {
+            "passes": 24834,
+            "fails": 0,
+            "value": 1
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "consultas_tentadas": {
+            "count": 22327,
+            "rate": 495.2140710707715
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 42.90211777704623,
+            "med": 31.8756,
+            "p(95)": 85.6919,
+            "max": 129.0186
+        },
+        "iterations": {
+            "count": 24834,
+            "rate": 550.8194670565476
+        },
+        "http_req_duration": {
+            "avg": 43.33115214625097,
+            "med": 32.0645,
+            "p(95)": 86.0774,
+            "max": 129.0186
+        },
+        "data_received": {
+            "count": 576218227,
+            "rate": 12780551.530337796
+        },
+        "reserva_sucesso_ms": {
+            "avg": 67.62544559270525,
+            "med": 74.12155,
+            "p(95)": 102.00059999999999,
+            "max": 127.9382
+        },
+        "http_req_waiting": {
+            "avg": 42.51067277522766,
+            "med": 31.1352,
+            "p(95)": 85.42464999999999,
+            "max": 128.4718
+        },
+        "reservas_tentadas": {
+            "count": 2507,
+            "rate": 55.605395985776155
+        },
+        "http_reqs": {
+            "rate": 550.8194670565476,
+            "count": 24834
+        },
+        "http_req_sending": {
+            "avg": 0.012373242329064995,
+            "med": 0,
+            "p(95)": 0,
+            "max": 1.8467
+        },
+        "reservas_criadas": {
+            "count": 1974,
+            "rate": 43.78342707456008
+        },
+        "consultas_ok": {
+            "count": 22327,
+            "rate": 495.2140710707715
+        },
+        "http_req_failed": {
+            "fails": 24301,
+            "passes": 533,
+            "value": 0.02146251107352823
+        },
+        "consulta_sucesso_ms": {
+            "avg": 40.716250929368044,
+            "med": 31.0051,
+            "p(95)": 82.92958,
+            "max": 129.0186
+        },
+        "data_sent": {
+            "count": 3180257,
+            "rate": 70538.27276487296
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 22327,
+                    "fails": 0
+                },
+                "reserva 201 ou 409": {
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 2507,
+                    "fails": 0,
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409"
+                }
+            }
+    }
+}

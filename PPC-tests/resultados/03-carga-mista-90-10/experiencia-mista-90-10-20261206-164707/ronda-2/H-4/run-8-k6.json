@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "data_received": {
+            "count": 588528284,
+            "rate": 13056146.220106311
+        },
+        "iterations": {
+            "count": 23767,
+            "rate": 527.2566088145165
+        },
+        "consultas_tentadas": {
+            "count": 21358,
+            "rate": 473.8143918483799
+        },
+        "reserva_sucesso_ms": {
+            "avg": 68.7723256692913,
+            "med": 74.3852,
+            "p(95)": 104.18138,
+            "max": 172.046
+        },
+        "http_reqs": {
+            "count": 23767,
+            "rate": 527.2566088145165
+        },
+        "consultas_ok": {
+            "count": 21358,
+            "rate": 473.8143918483799
+        },
+        "reservas_tentadas": {
+            "count": 2409,
+            "rate": 53.44221696613668
+        },
+        "iteration_duration": {
+            "max": 204.3974,
+            "avg": 45.45970849917955,
+            "med": 35.1713,
+            "p(95)": 86.88699000000001
+        },
+        "http_req_connecting": {
+            "avg": 0.11371526907056005,
+            "med": 0,
+            "p(95)": 0,
+            "max": 63.7077
+        },
+        "consulta_sucesso_ms": {
+            "avg": 42.7345426350783,
+            "med": 33.379149999999996,
+            "p(95)": 83.26838499999997,
+            "max": 152.4301
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_sending": {
+            "avg": 0.012309546850675307,
+            "med": 0,
+            "p(95)": 0,
+            "max": 2.3855
+        },
+        "checks": {
+            "passes": 23767,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 172.046,
+            "avg": 44.86676877444874,
+            "med": 34.6446,
+            "p(95)": 86.05954
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "http_req_receiving": {
+            "avg": 1.033514650565909,
+            "med": 0.4376,
+            "p(95)": 4.069440000000002,
+            "max": 77.0511
+        },
+        "reservas_criadas": {
+            "count": 1905,
+            "rate": 42.26127991718156
+        },
+        "data_sent": {
+            "count": 3045258,
+            "rate": 67557.21824568843
+        },
+        "vus": {
+            "min": 24,
+            "max": 24,
+            "value": 24
+        },
+        "http_req_blocked": {
+            "avg": 0.11748846299490899,
+            "med": 0,
+            "p(95)": 0,
+            "max": 63.7077
+        },
+        "http_req_waiting": {
+            "avg": 44.19946711827348,
+            "med": 33.7845,
+            "p(95)": 85.62339,
+            "max": 172.046
+        },
+        "http_req_failed": {
+            "passes": 504,
+            "fails": 23263,
+            "value": 0.021205873690411076
+        },
+        "reservas_conflito": {
+            "count": 504,
+            "rate": 11.180937048955121
+        },
+        "http_req_duration": {
+            "max": 172.046,
+            "avg": 45.24529131568989,
+            "med": 34.9332,
+            "p(95)": 86.50844000000001
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "reserva 201 ou 409": {
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 2409,
+                    "fails": 0
+                },
+                "consulta 200": {
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 21358,
+                    "fails": 0
+                }
+            }
+    }
+}

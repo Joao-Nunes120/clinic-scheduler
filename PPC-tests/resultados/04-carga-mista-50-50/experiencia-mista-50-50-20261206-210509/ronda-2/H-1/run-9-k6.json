@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "data_sent": {
+            "count": 4900022,
+            "rate": 108758.34306751276
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "reserva_sucesso_ms": {
+            "med": 63.0376,
+            "p(95)": 82.36267999999997,
+            "max": 335.7962,
+            "avg": 65.10922046158183
+        },
+        "iteration_duration": {
+            "p(95)": 74.58967999999999,
+            "max": 356.595,
+            "avg": 43.12121233937258,
+            "med": 51.41925
+        },
+        "http_req_receiving": {
+            "avg": 0.35517805890334386,
+            "med": 0,
+            "p(95)": 0.9677,
+            "max": 92.2993
+        },
+        "consulta_sucesso_ms": {
+            "avg": 24.239552307938066,
+            "med": 20.11005,
+            "p(95)": 45.53279999999999,
+            "max": 308.0671
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "reservas_criadas": {
+            "rate": 78.86054244631408,
+            "count": 3553
+        },
+        "checks": {
+            "passes": 25058,
+            "fails": 0,
+            "value": 1
+        },
+        "data_received": {
+            "count": 126101401,
+            "rate": 2798881.1950746337
+        },
+        "iterations": {
+            "count": 25058,
+            "rate": 556.1743519897941
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 33.27282950544307,
+            "med": 21.7936,
+            "p(95)": 70.25392,
+            "max": 335.7962
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "http_req_failed": {
+            "passes": 8983,
+            "fails": 16075,
+            "value": 0.35848830712746427
+        },
+        "consultas_ok": {
+            "count": 12522,
+            "rate": 277.93180763094426
+        },
+        "http_reqs": {
+            "count": 25058,
+            "rate": 556.1743519897941
+        },
+        "reservas_tentadas": {
+            "count": 12536,
+            "rate": 278.2425443588498
+        },
+        "http_req_duration": {
+            "avg": 42.92382552877302,
+            "med": 51.319500000000005,
+            "p(95)": 74.1655,
+            "max": 356.5974
+        },
+        "http_req_blocked": {
+            "avg": 0.10068353420065451,
+            "med": 0,
+            "p(95)": 0,
+            "max": 168.874
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(95)": 0,
+            "max": 168.874,
+            "avg": 0.09711131375209518
+        },
+        "http_req_sending": {
+            "p(95)": 0,
+            "max": 1.885,
+            "avg": 0.01295477691755127,
+            "med": 0
+        },
+        "consultas_tentadas": {
+            "count": 12522,
+            "rate": 277.93180763094426
+        },
+        "http_req_waiting": {
+            "med": 50.910399999999996,
+            "p(95)": 73.98285999999996,
+            "max": 356.5974,
+            "avg": 42.55569269295221
+        },
+        "reservas_conflito": {
+            "count": 8983,
+            "rate": 199.3820019125357
+        }
+    },
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "reserva 201 ou 409": {
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 12536,
+                    "fails": 0
+                },
+                "consulta 200": {
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 12522,
+                    "fails": 0,
+                    "name": "consulta 200",
+                    "path": "::consulta 200"
+                }
+            },
+        "name": ""
+    }
+}

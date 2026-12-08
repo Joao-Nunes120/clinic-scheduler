@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "http_req_blocked": {
+            "avg": 0.12140623879067379,
+            "med": 0,
+            "p(95)": 0,
+            "max": 68.4166
+        },
+        "data_received": {
+            "count": 559854591,
+            "rate": 12423770.104889313
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 45.38463682236496,
+            "med": 34.4062,
+            "p(95)": 91.17153999999998,
+            "max": 348.646
+        },
+        "consultas_ok": {
+            "rate": 466.2121028022785,
+            "count": 21009
+        },
+        "checks": {
+            "passes": 23418,
+            "fails": 0,
+            "value": 1
+        },
+        "reservas_criadas": {
+            "rate": 42.60684646486624,
+            "count": 1920
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "p(95)": 0,
+            "max": 0,
+            "avg": 0
+        },
+        "reserva_sucesso_ms": {
+            "p(95)": 113.76155,
+            "max": 348.646,
+            "avg": 73.4695366145832,
+            "med": 75.22515
+        },
+        "http_req_connecting": {
+            "avg": 0.11706936971560328,
+            "med": 0,
+            "p(95)": 0,
+            "max": 68.4166
+        },
+        "http_req_waiting": {
+            "med": 33.553650000000005,
+            "p(95)": 90.982265,
+            "max": 348.646,
+            "avg": 44.85318320522668
+        },
+        "http_req_failed": {
+            "passes": 489,
+            "fails": 22929,
+            "value": 0.02088137330258775
+        },
+        "iterations": {
+            "count": 23418,
+            "rate": 519.6703804761654
+        },
+        "http_req_receiving": {
+            "avg": 1.0308120462891868,
+            "med": 0.4554,
+            "p(95)": 3.844524999999997,
+            "max": 61.4729
+        },
+        "reservas_tentadas": {
+            "count": 2409,
+            "rate": 53.458277673886855
+        },
+        "consulta_sucesso_ms": {
+            "p(95)": 86.66263999999998,
+            "max": 269.7248,
+            "avg": 42.81797455376302,
+            "med": 32.9942
+        },
+        "data_sent": {
+            "count": 3006519,
+            "rate": 66717.86115974124
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_reqs": {
+            "count": 23418,
+            "rate": 519.6703804761654
+        },
+        "http_req_sending": {
+            "avg": 0.01494838585703304,
+            "med": 0,
+            "p(95)": 0,
+            "max": 1.5442
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_duration": {
+            "med": 34.73815,
+            "p(95)": 91.82584499999999,
+            "max": 348.646,
+            "avg": 45.89894363737337
+        },
+        "reservas_conflito": {
+            "count": 489,
+            "rate": 10.85143120902062
+        },
+        "consultas_tentadas": {
+            "count": 21009,
+            "rate": 466.2121028022785
+        },
+        "iteration_duration": {
+            "p(95)": 92.09837499999999,
+            "max": 348.6444,
+            "avg": 46.13691653856017,
+            "med": 34.938950000000006
+        }
+    },
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 21009,
+                    "fails": 0
+                },
+                "reserva 201 ou 409": {
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 2409,
+                    "fails": 0,
+                    "name": "reserva 201 ou 409"
+                }
+            },
+        "name": ""
+    }
+}

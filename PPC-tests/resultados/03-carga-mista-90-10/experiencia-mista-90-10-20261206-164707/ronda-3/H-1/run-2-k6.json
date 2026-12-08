@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "reservas_conflito": {
+            "count": 383,
+            "rate": 8.490188663718765
+        },
+        "http_req_duration": {
+            "avg": 49.514427495049055,
+            "med": 37.1116,
+            "p(95)": 98.53457999999986,
+            "max": 483.601
+        },
+        "iterations": {
+            "count": 21713,
+            "rate": 481.32497769014503
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_waiting": {
+            "p(95)": 97.26383999999989,
+            "max": 481.0604,
+            "avg": 48.17997966655893,
+            "med": 35.6482
+        },
+        "reservas_criadas": {
+            "count": 1792,
+            "rate": 39.724329204658034
+        },
+        "http_req_sending": {
+            "max": 2.4965,
+            "avg": 0.014127218716897727,
+            "med": 0,
+            "p(95)": 0
+        },
+        "consultas_ok": {
+            "count": 19538,
+            "rate": 433.11045982176825
+        },
+        "consulta_sucesso_ms": {
+            "avg": 46.17059641723817,
+            "med": 34.96335,
+            "p(95)": 89.78167999999994,
+            "max": 483.601
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 49.03505237693392,
+            "med": 36.78605,
+            "p(95)": 97.70049499999996,
+            "max": 483.601
+        },
+        "http_req_receiving": {
+            "avg": 1.320320609772949,
+            "med": 0.4314,
+            "p(95)": 5.822,
+            "max": 188.541
+        },
+        "http_req_failed": {
+            "fails": 21330,
+            "passes": 383,
+            "value": 0.01763920232119007
+        },
+        "iteration_duration": {
+            "med": 37.3039,
+            "p(95)": 99.69141999999975,
+            "max": 483.596,
+            "avg": 49.814951199742204
+        },
+        "reserva_sucesso_ms": {
+            "med": 76.07035,
+            "p(95)": 130.7289099999999,
+            "max": 322.3644,
+            "avg": 80.2659343749999
+        },
+        "reservas_tentadas": {
+            "count": 2175,
+            "rate": 48.2145178683768
+        },
+        "checks": {
+            "passes": 21713,
+            "fails": 0,
+            "value": 1
+        },
+        "vus": {
+            "max": 24,
+            "value": 24,
+            "min": 24
+        },
+        "data_received": {
+            "count": 532999937,
+            "rate": 11815326.430496648
+        },
+        "http_reqs": {
+            "rate": 481.32497769014503,
+            "count": 21713
+        },
+        "http_req_blocked": {
+            "max": 238.2382,
+            "avg": 0.19125707180030407,
+            "med": 0,
+            "p(95)": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.18653713443559164,
+            "med": 0,
+            "p(95)": 0,
+            "max": 238.2382
+        },
+        "consultas_tentadas": {
+            "count": 19538,
+            "rate": 433.11045982176825
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "data_sent": {
+            "count": 2777718,
+            "rate": 61575.326043361776
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "reserva 201 ou 409": {
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 2175,
+                    "fails": 0
+                },
+                "consulta 200": {
+                    "passes": 19538,
+                    "fails": 0,
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894"
+                }
+            }
+    }
+}

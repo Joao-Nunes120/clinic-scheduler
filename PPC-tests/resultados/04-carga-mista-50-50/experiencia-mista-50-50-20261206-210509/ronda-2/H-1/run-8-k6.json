@@ -1,0 +1,148 @@
+{
+    "root_group": {
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 13003,
+                    "fails": 0
+                },
+                "reserva 201 ou 409": {
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 12941,
+                    "fails": 0
+                }
+            },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "metrics": {
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "reservas_conflito": {
+            "count": 9385,
+            "rate": 208.28426576225414
+        },
+        "http_reqs": {
+            "count": 25944,
+            "rate": 575.783376764616
+        },
+        "http_req_duration": {
+            "avg": 41.48501321692881,
+            "med": 49.966049999999996,
+            "p(95)": 71.160685,
+            "max": 327.4102
+        },
+        "http_req_receiving": {
+            "avg": 0.3458572579401794,
+            "med": 0,
+            "p(95)": 0.9716,
+            "max": 42.6264
+        },
+        "data_received": {
+            "count": 128493570,
+            "rate": 2851698.335921237
+        },
+        "reservas_criadas": {
+            "count": 3556,
+            "rate": 78.91942984023183
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 31.463850449906374,
+            "med": 21.4358,
+            "p(95)": 67.87781,
+            "max": 306.5095
+        },
+        "iteration_duration": {
+            "avg": 41.652373936170214,
+            "med": 50.06555,
+            "p(95)": 71.66374499999998,
+            "max": 327.408
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "iterations": {
+            "count": 25944,
+            "rate": 575.783376764616
+        },
+        "reserva_sucesso_ms": {
+            "p(95)": 80.43029999999999,
+            "max": 306.5095,
+            "avg": 63.405041872890884,
+            "med": 62.250249999999994
+        },
+        "http_req_blocked": {
+            "avg": 0.07753691797718162,
+            "med": 0,
+            "p(95)": 0,
+            "max": 28.6174
+        },
+        "http_req_waiting": {
+            "avg": 41.12989729031755,
+            "med": 49.5344,
+            "p(95)": 70.94114999999998,
+            "max": 327.4102
+        },
+        "http_req_connecting": {
+            "avg": 0.07512988744989209,
+            "med": 0,
+            "p(95)": 0,
+            "max": 28.6174
+        },
+        "consultas_ok": {
+            "count": 13003,
+            "rate": 288.57968116213004
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "consultas_tentadas": {
+            "count": 13003,
+            "rate": 288.57968116213004
+        },
+        "reservas_tentadas": {
+            "count": 12941,
+            "rate": 287.203695602486
+        },
+        "data_sent": {
+            "count": 5066813,
+            "rate": 112449.3793776925
+        },
+        "http_req_failed": {
+            "passes": 9385,
+            "fails": 16559,
+            "value": 0.36174067221708295
+        },
+        "http_req_sending": {
+            "avg": 0.00925866867098366,
+            "med": 0,
+            "p(95)": 0,
+            "max": 1.5512
+        },
+        "checks": {
+            "passes": 25944,
+            "fails": 0,
+            "value": 1
+        },
+        "consulta_sucesso_ms": {
+            "avg": 22.728721887256594,
+            "med": 19.9041,
+            "p(95)": 42.57162999999999,
+            "max": 293.5115
+        }
+    }
+}

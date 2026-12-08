@@ -1,0 +1,148 @@
+{
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "reserva 201 ou 409": {
+                    "passes": 2505,
+                    "fails": 0,
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a"
+                },
+                "consulta 200": {
+                    "fails": 0,
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 22275
+                }
+            },
+        "name": ""
+    },
+    "metrics": {
+        "http_req_receiving": {
+            "avg": 0.8091734503631927,
+            "med": 0.3959,
+            "p(95)": 3.245089999999997,
+            "max": 29.4504
+        },
+        "http_req_sending": {
+            "avg": 0.00994877723970945,
+            "med": 0,
+            "p(95)": 0,
+            "max": 4.6551
+        },
+        "consulta_sucesso_ms": {
+            "avg": 40.983870101010105,
+            "med": 30.8779,
+            "p(95)": 83.16216,
+            "max": 302.8047
+        },
+        "consultas_tentadas": {
+            "count": 22275,
+            "rate": 494.241171759351
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "reservas_tentadas": {
+            "count": 2505,
+            "rate": 55.58133042680917
+        },
+        "http_req_failed": {
+            "passes": 540,
+            "fails": 24240,
+            "value": 0.021791767554479417
+        },
+        "http_req_connecting": {
+            "avg": 0.09253609362389015,
+            "med": 0,
+            "p(95)": 0,
+            "max": 21.4771
+        },
+        "data_sent": {
+            "count": 3173925,
+            "rate": 70423.54258479453
+        },
+        "data_received": {
+            "rate": 13183406.721657304,
+            "count": 594164148
+        },
+        "iterations": {
+            "count": 24780,
+            "rate": 549.8225021861601
+        },
+        "consultas_ok": {
+            "count": 22275,
+            "rate": 494.241171759351
+        },
+        "reserva_sucesso_ms": {
+            "avg": 66.61692315521626,
+            "med": 74.1154,
+            "p(95)": 101.79688,
+            "max": 143.0695
+        },
+        "reservas_criadas": {
+            "count": 1965,
+            "rate": 43.59972626294611
+        },
+        "checks": {
+            "passes": 24780,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "avg": 43.60514688054882,
+            "med": 31.9548,
+            "p(95)": 86.19624,
+            "max": 302.7914
+        },
+        "http_reqs": {
+            "count": 24780,
+            "rate": 549.8225021861601
+        },
+        "reservas_conflito": {
+            "count": 540,
+            "rate": 11.981604163863055
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 43.061797050330114,
+            "med": 31.67815,
+            "p(95)": 85.5918,
+            "max": 302.8047
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "max": 0,
+            "avg": 0,
+            "med": 0
+        },
+        "http_req_duration": {
+            "avg": 43.43421347457644,
+            "med": 31.8168,
+            "p(95)": 86.05057,
+            "max": 302.8047
+        },
+        "http_req_blocked": {
+            "avg": 0.09512805488297009,
+            "med": 0,
+            "p(95)": 0,
+            "max": 21.4771
+        },
+        "http_req_waiting": {
+            "avg": 42.61509124697318,
+            "med": 30.9344,
+            "p(95)": 85.40174,
+            "max": 302.8047
+        }
+    }
+}

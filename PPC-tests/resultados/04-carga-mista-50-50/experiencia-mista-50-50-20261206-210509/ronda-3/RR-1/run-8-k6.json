@@ -1,0 +1,148 @@
+{
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "reserva 201 ou 409": {
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 6619,
+                    "fails": 0,
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409"
+                },
+                "consulta 200": {
+                    "passes": 6655,
+                    "fails": 0,
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894"
+                }
+            },
+        "name": "",
+        "path": ""
+    },
+    "metrics": {
+        "reservas_criadas": {
+            "count": 3156,
+            "rate": 69.95481052234193
+        },
+        "iterations": {
+            "count": 13274,
+            "rate": 294.22691852774614
+        },
+        "reservas_tentadas": {
+            "count": 6619,
+            "rate": 146.71447745481026
+        },
+        "data_sent": {
+            "count": 2592025,
+            "rate": 57453.93464644276
+        },
+        "consultas_ok": {
+            "count": 6655,
+            "rate": 147.51244107293584
+        },
+        "http_req_waiting": {
+            "avg": 80.77262164381501,
+            "med": 56.0364,
+            "p(95)": 198.54074500000002,
+            "max": 396.5471
+        },
+        "checks": {
+            "passes": 13274,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "max": 397.0622,
+            "avg": 81.43466451710104,
+            "med": 56.42595,
+            "p(95)": 199.17434499999996
+        },
+        "reservas_conflito": {
+            "count": 3463,
+            "rate": 76.75966693246835
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "p(95)": 0,
+            "max": 17.1769,
+            "avg": 0.08426947416001203
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "http_req_sending": {
+            "avg": 0.020537660087388887,
+            "med": 0,
+            "p(95)": 0,
+            "max": 2.0003
+        },
+        "http_req_receiving": {
+            "p(95)": 1.2321499999999985,
+            "max": 41.5278,
+            "avg": 0.43551059966852534,
+            "med": 0.3094
+        },
+        "http_req_failed": {
+            "passes": 3463,
+            "fails": 9811,
+            "value": 0.26088594244387525
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(95)": 0,
+            "max": 16.5332,
+            "avg": 0.0796663703480488
+        },
+        "reserva_sucesso_ms": {
+            "avg": 93.87150380228165,
+            "med": 60.2524,
+            "p(95)": 199.21775,
+            "max": 345.2073
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "consultas_tentadas": {
+            "count": 6655,
+            "rate": 147.51244107293584
+        },
+        "data_received": {
+            "count": 107131855,
+            "rate": 2374647.8508973415
+        },
+        "vus": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_reqs": {
+            "count": 13274,
+            "rate": 294.22691852774614
+        },
+        "consulta_sucesso_ms": {
+            "avg": 70.38759684447778,
+            "med": 18.7081,
+            "p(95)": 200.85107,
+            "max": 396.5471
+        },
+        "http_req_duration": {
+            "avg": 81.22866990357109,
+            "med": 56.29585,
+            "p(95)": 198.98316499999999,
+            "max": 396.5471
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 396.5471,
+            "avg": 77.9418940984603,
+            "med": 55.3125,
+            "p(95)": 200.39505
+        }
+    }
+}

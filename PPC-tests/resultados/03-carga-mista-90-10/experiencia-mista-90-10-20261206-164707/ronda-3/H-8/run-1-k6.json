@@ -1,0 +1,148 @@
+{
+    "metrics": {
+        "consultas_ok": {
+            "count": 21953,
+            "rate": 487.0704505329116
+        },
+        "checks": {
+            "passes": 24348,
+            "fails": 0,
+            "value": 1
+        },
+        "data_received": {
+            "count": 556325992,
+            "rate": 12343185.512987245
+        },
+        "reservas_conflito": {
+            "count": 478,
+            "rate": 10.605369441749726
+        },
+        "consultas_tentadas": {
+            "count": 21953,
+            "rate": 487.0704505329116
+        },
+        "http_req_connecting": {
+            "max": 28.788,
+            "avg": 0.11159959750287497,
+            "med": 0,
+            "p(95)": 0
+        },
+        "http_req_failed": {
+            "passes": 478,
+            "fails": 23870,
+            "value": 0.019632002628552653
+        },
+        "http_req_duration": {
+            "avg": 44.16536332347642,
+            "med": 34.50045,
+            "p(95)": 86.0727,
+            "max": 346.0124
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "data_sent": {
+            "count": 3107383,
+            "rate": 68943.39897910584
+        },
+        "reserva_sucesso_ms": {
+            "avg": 69.51206948356804,
+            "med": 74.8908,
+            "p(95)": 103.07668,
+            "max": 329.1556
+        },
+        "consulta_sucesso_ms": {
+            "avg": 41.50096399580946,
+            "med": 33.1294,
+            "p(95)": 81.7245,
+            "max": 346.0124
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "reservas_tentadas": {
+            "count": 2395,
+            "rate": 53.13778203554518
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 43.75053622957708,
+            "med": 34.25005,
+            "p(95)": 85.35149,
+            "max": 346.0124
+        },
+        "iterations": {
+            "rate": 540.2082325684568,
+            "count": 24348
+        },
+        "vus": {
+            "max": 24,
+            "value": 24,
+            "min": 24
+        },
+        "reservas_criadas": {
+            "count": 1917,
+            "rate": 42.53241259379545
+        },
+        "http_reqs": {
+            "count": 24348,
+            "rate": 540.2082325684568
+        },
+        "iteration_duration": {
+            "avg": 44.37722579267296,
+            "med": 34.6824,
+            "p(95)": 86.17834999999998,
+            "max": 346.0084
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "p(95)": 0,
+            "max": 28.788,
+            "avg": 0.11541446525381961
+        },
+        "http_req_sending": {
+            "avg": 0.013150193034335471,
+            "med": 0,
+            "p(95)": 0,
+            "max": 1.5216
+        },
+        "http_req_waiting": {
+            "avg": 43.14696882700844,
+            "med": 33.262550000000005,
+            "p(95)": 85.13952499999999,
+            "max": 345.3951
+        },
+        "http_req_receiving": {
+            "med": 0.4386,
+            "p(95)": 4.216364999999992,
+            "max": 259.1103,
+            "avg": 1.005244303433555
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 21953,
+                    "fails": 0,
+                    "name": "consulta 200"
+                },
+                "reserva 201 ou 409": {
+                    "fails": 0,
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409",
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 2395
+                }
+            }
+    }
+}

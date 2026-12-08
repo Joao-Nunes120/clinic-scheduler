@@ -1,0 +1,148 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "consulta 200": {
+                    "name": "consulta 200",
+                    "path": "::consulta 200",
+                    "id": "e2e6b2a834c6f21c5b28a1241f1bf894",
+                    "passes": 13113,
+                    "fails": 0
+                },
+                "reserva 201 ou 409": {
+                    "id": "9329a6b8b357df49f95a1bde8204056a",
+                    "passes": 12856,
+                    "fails": 0,
+                    "name": "reserva 201 ou 409",
+                    "path": "::reserva 201 ou 409"
+                }
+            }
+    },
+    "metrics": {
+        "http_reqs": {
+            "count": 25969,
+            "rate": 576.4234157410614
+        },
+        "reserva_sucesso_ms": {
+            "p(95)": 80.92640999999999,
+            "max": 563.41,
+            "avg": 65.03196816521508,
+            "med": 61.7044
+        },
+        "vus_max": {
+            "value": 24,
+            "min": 24,
+            "max": 24
+        },
+        "http_req_connecting": {
+            "avg": 0.07336365666756513,
+            "med": 0,
+            "p(95)": 0,
+            "max": 17.4283
+        },
+        "iterations": {
+            "count": 25969,
+            "rate": 576.4234157410614
+        },
+        "http_req_blocked": {
+            "avg": 0.07606600177134266,
+            "med": 0,
+            "p(95)": 0,
+            "max": 17.4283
+        },
+        "iteration_duration": {
+            "avg": 41.60917760406661,
+            "med": 45.4946,
+            "p(95)": 72.57819999999997,
+            "max": 564.2229
+        },
+        "reservas_criadas": {
+            "count": 3559,
+            "rate": 78.9976871124201
+        },
+        "http_req_receiving": {
+            "avg": 0.32477783126034976,
+            "med": 0,
+            "p(95)": 0.9593999999999993,
+            "max": 11.7386
+        },
+        "checks": {
+            "passes": 25969,
+            "fails": 0,
+            "value": 1
+        },
+        "data_received": {
+            "count": 124122324,
+            "rate": 2755093.148361459
+        },
+        "vus": {
+            "min": 24,
+            "max": 24,
+            "value": 24
+        },
+        "consultas_ok": {
+            "count": 13113,
+            "rate": 291.06397052687964
+        },
+        "http_req_duration": {
+            "avg": 41.44707744618584,
+            "med": 45.1502,
+            "p(95)": 72.23686,
+            "max": 563.41
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "reservas_conflito": {
+            "count": 9297,
+            "rate": 206.36175810176164
+        },
+        "consultas_tentadas": {
+            "count": 13113,
+            "rate": 291.06397052687964
+        },
+        "http_req_waiting": {
+            "p(95)": 72.05236,
+            "max": 563.41,
+            "avg": 41.11233224999015,
+            "med": 44.8416
+        },
+        "data_sent": {
+            "count": 5055223,
+            "rate": 112208.74538845452
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 31.701485820537336,
+            "med": 20.9239,
+            "p(95)": 67.282015,
+            "max": 563.41
+        },
+        "http_req_failed": {
+            "fails": 16672,
+            "passes": 9297,
+            "value": 0.3580037737302168
+        },
+        "reservas_tentadas": {
+            "count": 12856,
+            "rate": 285.35944521418173
+        },
+        "consulta_sucesso_ms": {
+            "avg": 22.65525790436969,
+            "med": 19.5276,
+            "p(95)": 43.741319999999995,
+            "max": 485.8726
+        },
+        "http_req_sending": {
+            "max": 1.5564,
+            "avg": 0.009967364935114941,
+            "med": 0,
+            "p(95)": 0
+        }
+    }
+}
