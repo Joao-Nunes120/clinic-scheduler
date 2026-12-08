@@ -1,0 +1,677 @@
+\PassOptionsToPackage{portuguese}{babel}
+\documentclass[sigplan]{acmart}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\usepackage{array}
+\usepackage{babel}
+\usepackage{float}
+
+\begin{document}
+\selectlanguage{portuguese}
+
+\title{Distribuição concorrente de pedidos de agendamento}
+\author{João Nunes}
+\affiliation{%
+  \institution{%
+    Programação Paralela e Concorrente \\
+    Mestrado em Engenharia Informática \\
+    Faculdade de Ciências, Universidade de Lisboa}
+  \country{}}
+\email{fc61786@alunos.ciencias.ulisboa.pt}
+
+\begin{abstract}
+Este trabalho avalia a distribuição concorrente de pedidos
+num protótipo de agendamento com três nós e uma base de
+dados partilhada. Compara-se uma política Round Robin com
+uma heurística baseada na capacidade estimada e nos pedidos
+pendentes, variando também o número de threads de atribuição.
+O sistema é avaliado com consultas e cargas mistas, em
+containers e em computadores físicos distintos. Nas condições
+testadas, aumentar o número de threads da heurística não
+produziu melhorias consistentes. As diferenças observadas
+entre ambientes mostram a importância de considerar a
+configuração completa do sistema ao interpretar os resultados.
+\end{abstract}
+
+\pagestyle{plain}
+\maketitle
+
+\section{Introdução}
+
+O trabalho surgiu a partir de uma clínica onde os pedidos
+de marcação são tratados manualmente. A automatização
+deste processo coloca questões relacionadas com o
+atendimento de pedidos concorrentes: consultar horários
+disponíveis, registar reservas e impedir que dois clientes
+ocupem o mesmo horário. À medida que o número de pedidos
+aumenta, importa também perceber como distribuir o trabalho
+e que recursos são necessários para o processar.
+
+Partindo deste contexto, o estudo investiga o comportamento
+de um protótipo de agendamento distribuído sob diferentes
+cargas e configurações. A medição do sistema pode apoiar
+decisões sobre a distribuição dos pedidos e os recursos
+a disponibilizar. Os resultados dizem respeito às condições
+avaliadas e não determinam, por si só, os requisitos de
+uma clínica específica.
+
+\subsection{Questões de investigação}
+
+O estudo procura responder às seguintes questões:
+
+\begin{itemize}
+    \item \textbf{Q1:} Como se comparam o Round Robin e uma
+    heurística baseada na capacidade dos nós e nos pedidos
+    pendentes, em termos de débito, latência e erros?
+
+    \item \textbf{Q2:} Que efeito tem variar entre 1, 2, 4
+    e 8 o número de threads de atribuição da heurística?
+
+    \item \textbf{Q3:} Como variam os resultados entre nós
+    executados em containers e nós executados em computadores
+    físicos distintos, nas condições avaliadas?
+\end{itemize}
+
+\section{Trabalho relacionado}
+
+A distribuição de pedidos entre servidores com capacidades
+diferentes tem sido estudada através de políticas que
+consideram o estado e a capacidade dos nós.
+Wydrowski et al.~\cite{prequal} apresentam o PReQuaL,
+um distribuidor que usa estimativas de latência e pedidos
+em curso para selecionar servidores. Também se estudaram
+políticas que incorporam informação sobre a velocidade dos
+servidores na distribuição de
+trabalho~\cite{heterogeneous}. O presente trabalho compara
+o Round Robin com uma heurística que usa pedidos pendentes
+e capacidades estimadas, num protótipo de agendamento com
+três nós.
+
+A avaliação de desempenho em Java exige cuidado na
+interpretação dos resultados. Georges et al.~\cite{georges}
+discutem a variabilidade das medições e a importância de
+uma análise estatística rigorosa. Neste estudo realizam-se
+várias medições por configuração, com aquecimento prévio.
+
+Felter et al.~\cite{felter} comparam o desempenho de
+containers, máquinas virtuais e execução nativa em
+diferentes cargas. No presente trabalho comparam-se dois
+ambientes completos: containers num servidor e nós em
+computadores físicos distintos. Como o hardware e a rede
+também diferem, esta comparação não isola o custo dos
+containers.
+
+A forma de gerar carga influencia a interpretação dos
+resultados. A documentação do k6~\cite{k6Model} distingue
+modelos fechados e abertos. No modelo fechado usado neste
+estudo, cada utilizador virtual envia um pedido e, após
+receber a resposta, inicia o seguinte. No modelo aberto,
+o k6 tenta iniciar pedidos a uma taxa predefinida, usando
+utilizadores virtuais disponíveis. Se não existirem
+utilizadores disponíveis, algumas iterações podem não ser
+iniciadas.
+
+\section{Metodologia}
+
+\subsection{Protótipo implementado}
+
+O sistema é composto por um distribuidor HTTP assíncrono,
+três nós de agendamento e uma base de dados PostgreSQL
+partilhada. O distribuidor recebe pedidos de consulta de
+disponibilidade ou de reserva, escolhe um nó e encaminha
+o pedido. A resposta desse nó é devolvida ao cliente.
+
+Foram implementadas duas políticas de seleção. O Round Robin
+atribui pedidos ciclicamente aos nós, sem considerar a sua
+capacidade ou carga. A heurística escolhe o nó que minimiza
+$(p_i+1)/c_i$, sendo $p_i$ o número de pedidos atribuídos
+ao nó que ainda não receberam resposta e $c_i$ a sua
+capacidade estimada. O termo $+1$ representa o pedido que
+está prestes a ser atribuído.
+
+A seleção é executada por uma pool de threads com uma
+fila limitada. O Round Robin usa uma thread de atribuição;
+na heurística, esse número é configurável. Várias threads
+podem selecionar nós simultaneamente, sem um lock global
+que torne a seleção e o registo numa única operação.
+Os contadores atómicos~\cite{oracleAtomic} contabilizam
+os pedidos pendentes, mas decisões simultâneas podem
+observar valores de carga entretanto alterados.
+
+Cada nó dispõe também de uma pool de workers e de uma
+fila limitada para processar consultas e reservas. A
+consulta de disponibilidade verifica os horários dos
+profissionais, as salas compatíveis e as reservas existentes,
+produzindo os horários disponíveis para o mês pedido.
+
+Para criar uma reserva, o nó procura um profissional e uma
+sala adequados e tenta gravar a marcação numa transação.
+As restrições de exclusão do
+PostgreSQL~\cite{postgresRanges} impedem sobreposições
+para o mesmo profissional ou sala. Se uma tentativa
+violar uma destas restrições devido a um conflito, o
+serviço pode voltar a procurar recursos, até um máximo de
+três tentativas. Se não for possível confirmar a reserva,
+é devolvida uma resposta de conflito.
+\subsection{Configuração experimental}
+
+As experiências foram realizadas em dois ambientes.
+Em ambos, o distribuidor e a base de dados PostgreSQL
+foram executados num desktop com processador AMD Ryzen 5
+3600X e 16\,GB de RAM. Um portátil com processador Intel
+Core i7-10510U e 16\,GB de RAM executou o k6 para gerar
+carga.
+
+No primeiro ambiente, os três nós de agendamento foram
+executados em containers Docker no desktop. Foram
+configurados limites de 0,5, 1 e 2 CPUs para os nós 1,
+2 e 3, respetivamente, e um limite de 768\,MB de memória
+por nó.
+
+No segundo ambiente, cada nó foi executado num computador
+físico distinto. O nó 1 tinha um Intel Core i7-6650U e
+8\,GB de RAM; o nó 2, um AMD Ryzen 5 4500U e 16\,GB;
+e o nó 3, um Intel Core i7-1165G7 e 16\,GB. Os três
+usavam Windows 11 e Java 21 e comunicavam por Wi-Fi com
+o desktop, que estava ligado à rede por Ethernet.
+
+Em ambos os ambientes, cada nó foi configurado com quatro
+workers e uma fila com capacidade para 100 pedidos. Nos
+ensaios principais, o PostgreSQL foi executado num
+container Docker no desktop.
+
+Para estimar a capacidade de cada nó, executaram-se
+consultas de disponibilidade diretamente sobre cada um,
+sem passar pelo distribuidor. Os nós foram medidos
+sequencialmente: após um período de aquecimento,
+realizaram-se 30 medições de 45\,s com oito utilizadores
+virtuais antes de passar ao nó seguinte. As medianas de
+débito obtidas foram usadas como estimativas de capacidade
+pela heurística, sem assumir que representam o máximo
+possível de cada nó.
+
+Na comparação das políticas usaram-se 24 utilizadores
+virtuais. Avaliaram-se consultas de disponibilidade e
+duas cargas mistas: aproximadamente 90\% de consultas
+e 10\% de reservas, e 50\% de cada operação. Cada
+utilizador virtual aguardava pela resposta antes de
+iniciar o pedido seguinte.
+
+Nos ensaios de carga fixa usou-se um modelo aberto, com
+taxas configuradas de 80 pedidos/s nos físicos e
+700 pedidos/s nos containers.
+
+Para cada carga e ambiente, avaliaram-se cinco
+configurações: Round Robin com uma thread e a heurística
+com 1, 2, 4 e 8 threads de atribuição. À exceção da
+calibração dos nós e da repetição exploratória de H-1,
+os ensaios seguiram um protocolo de três rondas, com
+10 medições de 45\,s por configuração em cada ronda,
+totalizando 30 medições por configuração. A ordem das
+configurações variou entre rondas e cada bloco de
+medições foi precedido de dois minutos de aquecimento.
+
+Recolheram-se no k6 o débito, a latência e os erros
+HTTP. Para as cargas mistas, distinguiram-se consultas,
+reservas criadas, conflitos e outros erros. Recolheram-se
+também métricas do distribuidor e dos nós antes e depois
+de cada medição, incluindo rejeições e tempos de espera
+e execução.
+
+No distribuidor, a espera na fila corresponde ao tempo
+entre a submissão do pedido ao executor e o início da
+atribuição por uma thread. O tempo de decisão e registo
+corresponde ao intervalo necessário para selecionar o nó
+e incrementar o seu contador de pedidos pendentes. Estes
+tempos foram estimados para cada medição a partir dos
+contadores acumulados registados antes e depois da run.
+\section{Resultados}
+\subsection{Calibração dos nós}
+
+A Tabela~\ref{tab:calibracao} apresenta a mediana do débito
+obtido nas medições diretas de cada nó. Estes valores foram
+usados como estimativas de capacidade pela heurística de
+distribuição.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|l|r|r|}
+\hline
+Nó & Container & Físico \\
+\hline
+1 & 96,25  & 26,68 \\
+\hline
+2 & 198,97 & 23,49 \\
+\hline
+3 & 367,45 & 27,37 \\
+\hline
+\end{tabular}
+\caption{Mediana do débito por nó, em pedidos/s, com
+8 utilizadores virtuais e 30 medições por nó. Nos nós
+físicos, a base de dados era remota.}
+\label{tab:calibracao}
+\end{table}
+
+Nos containers, os débitos medidos diferiram
+consideravelmente entre nós. Nos computadores físicos,
+as medianas ficaram mais próximas, apesar das diferenças
+de hardware. Não se observaram falhas HTTP na calibração.
+Estes valores caracterizam as configurações e a carga
+utilizadas, não representando necessariamente a capacidade
+máxima dos nós.
+
+\subsection{Políticas e threads nos containers}
+A Figura~\ref{fig:politicas-threads-containers} apresenta
+o débito das configurações avaliadas com 24 utilizadores
+virtuais. O painel (a) compara as duas políticas com uma
+thread de atribuição; o painel (b) compara os diferentes
+números de threads da heurística.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\columnwidth]{politicas_threads_containers.pdf}
+    \caption{Débito nas experiências com containers.
+    Cada caixa resume 30 medições. Os painéis usam escalas
+    verticais diferentes.}
+    \label{fig:politicas-threads-containers}
+\end{figure}
+
+Com uma thread de atribuição, a heurística obteve um
+débito médio de 555,8 pedidos/s, enquanto o Round Robin
+obteve 275,3 pedidos/s. Os p95 HTTP médios das medições
+foram, respetivamente, 73,3\,ms e 273,8\,ms.
+
+Ao variar o número de threads da heurística entre 1 e 8,
+o débito médio situou-se entre 555,8 e 563,7 pedidos/s,
+sem uma tendência de melhoria consistente. Os p95 HTTP
+médios ficaram entre 72,8 e 73,7\,ms. Não se observaram
+falhas HTTP nem rejeições no distribuidor.
+
+A Figura~\ref{fig:tempos-distribuidor} apresenta a
+espera média na fila do distribuidor e o tempo médio
+de decisão e registo para as configurações da heurística.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\columnwidth]{tempos_distribuidor_containers.pdf}
+    \caption{Tempos no distribuidor para a heurística.
+    Cada caixa resume as médias de 30 medições. A espera
+    é apresentada em milissegundos e a decisão em
+    microssegundos.}
+    \label{fig:tempos-distribuidor}
+\end{figure}
+
+A espera média na fila do distribuidor diminuiu de
+0,068\,ms em H-1 para 0,050\,ms, 0,045\,ms e 0,046\,ms
+em H-2, H-4 e H-8, respetivamente. O tempo médio de
+decisão e registo foi de 0,27\,$\mu$s em H-1 e situou-se
+entre 0,47 e 0,49\,$\mu$s nas restantes configurações.
+
+A Tabela~\ref{tab:tempos-nos} apresenta os tempos médios
+de espera e execução nos nós para RR-1 e H-1. O tempo de
+espera corresponde ao período na fila do nó antes de um
+worker iniciar a tarefa; o tempo de execução corresponde
+ao intervalo entre o início e o fim da tarefa no worker.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|c|c|rr|rr|}
+\hline
+& & \multicolumn{2}{c|}{RR-1} &
+    \multicolumn{2}{c|}{H-1} \\
+\cline{3-6}
+Nó & CPU & Espera & Exec. & Espera & Exec. \\
+\hline
+1 & 0,5 & 119,84 & 43,32 & 0,39 & 13,21 \\
+\hline
+2 & 1   & 0,15   & 6,09  & 2,41 & 13,93 \\
+\hline
+3 & 2   & 0,07   & 6,03  & 5,73 & 9,35 \\
+\hline
+\end{tabular}
+\caption{Tempos médios por nó, em milissegundos, para
+consultas de disponibilidade nos containers. CPU indica
+o limite configurado para cada nó. Valores calculados
+a partir das 30 medições de cada configuração.}
+\label{tab:tempos-nos}
+\end{table}
+
+Com RR-1, a espera média foi mais elevada no nó 1,
+enquanto com H-1 as esperas se distribuíram pelos três
+nós. Os tempos foram estimados a partir de diferenças
+entre contadores acumulados dos nós.
+
+Para considerar o agrupamento das medições em blocos,
+calculou-se o débito médio de cada configuração em cada
+ronda. Na comparação entre RR-1 e H-1, a heurística
+obteve maior débito nas três rondas. A diferença entre
+as médias globais foi de 101,9\% face a RR-1. Um teste
+de sinais bilateral, aplicado às três diferenças por
+ronda, resultou em $p=0,25$.
+
+Para comparar as quatro configurações da heurística,
+aplicou-se um teste de Friedman às médias por ronda,
+com cálculo exato por permutação, obtendo-se
+$p\approx0,608$. Face a H-1, os débitos médios globais
+de H-2, H-4 e H-8 foram superiores em aproximadamente
+0,3\%, 1,4\% e 1,2\%, respetivamente.
+
+Estes testes são exploratórios: existem apenas três
+rondas e as configurações foram medidas em momentos
+diferentes. Os resultados não demonstram que os
+desempenhos sejam iguais.
+
+\subsection{Políticas e threads nos nós físicos}
+
+A Figura~\ref{fig:politicas-fisicos} apresenta o débito
+e a latência p95 das configurações avaliadas com 24
+utilizadores virtuais nos nós físicos.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\columnwidth]{politicas_fisicos_debito_p95.pdf}
+    \caption{Débito e latência p95 nas experiências com
+    nós físicos. Cada caixa resume 30 medições; no painel
+    (b), cada valor é o p95 HTTP de uma run.}
+    \label{fig:politicas-fisicos}
+\end{figure}
+
+Com uma thread de atribuição, H-1 obteve um débito médio
+de 51,1 pedidos/s, face a 48,2 pedidos/s para RR-1,
+uma diferença de 5,9\%. A média dos p95 HTTP foi de
+660\,ms para H-1 e 969\,ms para RR-1.
+
+Entre as configurações da heurística, os débitos médios
+variaram entre 51,1 e 53,5 pedidos/s. H-8 obteve um débito
+médio 4,7\% superior a H-1, mas não se observou um aumento
+contínuo do débito com o número de threads: H-2 e H-4
+obtiveram médias praticamente iguais.
+
+\subsection{Cargas mistas}
+
+A Tabela~\ref{tab:mistas} compara RR-1 e H-1 nas cargas
+mistas. Nos containers, H-1 apresentou maior débito e
+menor p95 médio nas duas cargas. Nos físicos, a diferença
+de débito foi menor, embora H-1 também tenha apresentado
+menor p95 médio.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|l|c|rr|rr|}
+\hline
+& & \multicolumn{2}{c|}{RR-1} &
+    \multicolumn{2}{c|}{H-1} \\
+\cline{3-6}
+Amb. & Carga & Ped./s & p95 & Ped./s & p95 \\
+\hline
+Cont. & 90/10 & 262,0 & 279 & 532,5 & 87 \\
+Cont. & 50/50 & 292,4 & 200 & 569,6 & 73 \\
+\hline
+Fís. & 90/10 & 52,1 & 911  & 54,7 & 579 \\
+Fís. & 50/50 & 49,8 & 1044 & 52,3 & 639 \\
+\hline
+\end{tabular}
+\caption{Cargas mistas: débito médio em pedidos/s e
+média dos p95 HTTP em milissegundos, com 30 medições
+por configuração. O débito inclui respostas de conflito.}
+\label{tab:mistas}
+\end{table}
+
+O débito total inclui respostas de conflito e não
+representa apenas operações bem-sucedidas. No cenário
+50/50 dos containers, H-1 registou 106\,894 reservas
+criadas e 277\,838 conflitos nas 30 medições. Os pedidos
+escolhiam horários aleatoriamente de uma lista, podendo
+repetir horários. Entre H-1, H-2, H-4 e H-8, não se
+observou um aumento contínuo do débito médio com o
+número de threads nas cargas mistas.
+
+\subsection{Carga fixa nos nós físicos}
+
+Para avaliar o comportamento sob carga nos nós físicos, foi
+configurada uma taxa de chegada de 80 pedidos por segundo. Foram
+realizadas 30 execuções para cada configuração.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{taxa_fisicos_80_consistente.pdf}
+    \caption{Débito de pedidos bem-sucedidos e percentil 95 da
+    latência HTTP por execução, para uma taxa configurada de
+    80 pedidos/s nos nós físicos.}
+    \label{fig:taxa-fisicos-80}
+\end{figure}
+
+A Figura~\ref{fig:taxa-fisicos-80} apresenta a distribuição do
+débito de pedidos bem-sucedidos e do percentil 95 da latência HTTP.
+A mediana do débito situou-se entre 47,97 e 50,48 pedidos/s,
+enquanto a mediana do percentil 95 da latência por execução variou
+entre 6,46 e 7,04 segundos. A mediana da taxa de falhas HTTP
+situou-se entre 27\% e 30\%.
+
+Foram também registadas iterações não iniciadas, rejeições e esperas
+de vários segundos nos nós, indicando pressão sobre o sistema. As
+rejeições registadas pela heurística concentraram-se sobretudo no
+terceiro nó, enquanto com round-robin se distribuíram pelos três nós.
+Neste cenário, o aumento do número de workers no distribuidor não
+mostrou uma melhoria clara do débito de pedidos bem-sucedidos.
+
+
+\subsection{Carga fixa nos containers}
+
+Com uma taxa de chegada configurada de 700 pedidos/s, observaram-se
+falhas HTTP e iterações não iniciadas, indicando que a carga
+configurada não foi integralmente aplicada em todas as execuções.
+Os resultados variaram entre rondas: em algumas configurações,
+registaram-se taxas de falha superiores a 90\% e valores do percentil
+95 da latência HTTP próximos dos 25 segundos.
+
+Após a recriação dos nós, realizou-se uma repetição exploratória de
+três execuções da configuração H-1. Nesta repetição, as taxas de falha
+HTTP variaram entre 1,7\% e 18,5\%, sem se reproduzir a degradação
+extrema anteriormente observada. Como esta repetição não incluiu toda
+a sequência original de configurações e rondas, não permite
+identificar a causa da diferença entre os resultados.
+
+\subsection{Localização da base de dados}
+
+Na calibração, os nós físicos apresentaram débitos individuais
+muito inferiores aos dos containers. Além disso, apesar das
+diferenças entre os computadores físicos, os débitos medidos nos
+três nós foram próximos entre si.
+
+Para investigar o possível impacto da localização da base de dados
+nestes resultados, realizou-se uma calibração adicional dos nós
+físicos com uma cópia local da base de dados em cada computador.
+A Tabela~\ref{tab:bd-local-remota} compara os débitos medianos
+obtidos nas duas condições, com 30 execuções por nó.
+
+\begin{table}[H]
+    \centering
+    \caption{Débito mediano dos nós físicos com base de dados remota
+    e local, em pedidos/s.}
+    \label{tab:bd-local-remota}
+    \begin{tabular}{|l|r|r|}
+        \hline
+        Nó & BD remota & BD local \\
+        \hline
+        Node1 & 26,68 & 80,18 \\
+        \hline
+        Node2 & 23,49 & 99,92 \\
+        \hline
+        Node3 & 27,37 & 169,89 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Com a base de dados remota, os débitos medianos situaram-se entre
+23,49 e 27,37 pedidos/s. Com a base de dados local, variaram entre
+80,18 e 169,89 pedidos/s. Não se observaram rejeições nos nós nem
+falhas HTTP nas calibrações apresentadas.
+
+\section{Discussão}
+
+A heurística obteve um débito superior e uma latência p95 inferior
+ao round-robin tanto nos containers como nos nós físicos. A diferença
+de débito entre as políticas foi, contudo, menor nos físicos. Uma
+possível explicação é que, com a base de dados remota, os nós
+físicos apresentaram capacidades de processamento mais próximas.
+Ainda assim, a escolha da heurística depende também dos pedidos
+pendentes, pelo que a diferença observada não pode ser atribuída
+apenas às capacidades dos nós.
+
+No round-robin, os pedidos são distribuídos alternadamente pelos
+nós, sem considerar a respetiva capacidade ou o número de pedidos
+pendentes. Quando um nó processa pedidos mais lentamente, pode
+acumular mais espera do que os restantes. A heurística, ao
+considerar informação sobre os nós e os pedidos pendentes, pode
+adaptar a distribuição e reduzir esse desequilíbrio.
+
+A calibração evidencia o impacto das condições de acesso à base de
+dados nos nós físicos. Com a base de dados remota, o tempo médio
+de execução medido nos nós variou entre 151 e 174 ms; com uma
+cópia local, variou entre 24 e 50 ms. Uma possível explicação para
+esta diferença é o custo da comunicação pela rede entre cada nó e
+a base de dados remota. Esse custo pode acumular-se quando uma
+tarefa realiza várias operações sequenciais~\cite{postgresPipeline}.
+Diferenças nos recursos e na configuração das instâncias da base
+de dados também podem ter contribuído. As medições realizadas não
+permitem separar o efeito destes fatores.
+
+O aumento do número de workers no distribuidor reduziu a espera
+média na sua fila, mas não produziu uma melhoria consistente do
+débito. Mesmo com um worker, a espera medida foi muito reduzida
+face aos tempos de processamento e espera nos nós. Deste modo, a
+redução obtida ao adicionar workers pode ter sido demasiado pequena
+para produzir uma melhoria observável no débito global.
+
+O tempo médio de decisão e registo foi menor com um worker e
+aumentou ligeiramente com mais workers. Os custos de coordenação
+entre threads no acesso a estado partilhado podem ter contribuído
+para esta diferença, embora não tenham sido medidos separadamente.
+
+Os ensaios de carga fixa procuraram observar o comportamento do
+sistema perante taxas de chegada elevadas. Nos físicos, observaram-se
+falhas e rejeições com uma taxa configurada de 80 pedidos/s; nos
+containers, observaram-se problemas com uma taxa configurada de
+700 pedidos/s, cerca de 8,75 vezes superior. Esta diferença é
+consistente com o maior débito observado nos containers e com o
+impacto das condições de acesso à base de dados discutido
+anteriormente.
+
+Em ambos os ambientes, houve momentos em que o gerador não
+conseguiu iniciar iterações à taxa pretendida. Além disso, o débito
+total de respostas inclui pedidos falhados e deve ser interpretado
+em conjunto com o débito de pedidos bem-sucedidos.
+
+\section{Ameaças à validade}
+
+O ambiente de rede não foi totalmente controlado. Apenas o desktop
+estava ligado por cabo, enquanto os restantes computadores usavam
+Wi-Fi. Além disso, outras pessoas utilizavam a mesma rede durante
+as experiências, pelo que a carga e as condições da ligação
+poderão ter variado entre medições.
+
+Nos ensaios principais, a base de dados encontrava-se no desktop,
+tal como os nós em containers; os nós físicos acediam-lhe a partir
+de outros computadores. Na calibração adicional, cada nó físico
+utilizou uma cópia local da base de dados. Esta comparação não
+permite separar o efeito da comunicação pela rede de outros fatores,
+como os recursos disponíveis, a cache e a carga das máquinas onde
+as instâncias PostgreSQL executavam.
+
+As conclusões aplicam-se às máquinas, configurações e cargas de
+trabalho avaliadas, podendo variar noutros cenários. Nos ensaios
+de carga fixa, houve ainda iterações não iniciadas, pelo que a
+taxa pretendida nem sempre foi atingida.
+
+\section{Conclusão}
+
+Relativamente a Q1, nas condições avaliadas, a heurística obteve
+maior débito e menor latência p95 do que o Round Robin nos dois
+ambientes. Nas cargas fixas observaram-se falhas e rejeições,
+pelo que a comparação sob sobrecarga deve ser interpretada tendo
+também em conta os pedidos bem-sucedidos.
+
+Quanto a Q2, aumentar de uma para oito o número de threads de
+atribuição da heurística não produziu uma melhoria consistente
+do débito, apesar da redução da espera na fila do distribuidor.
+
+Para Q3, os containers apresentaram débitos superiores e uma
+diferença mais acentuada entre políticas. A calibração com base
+de dados local mostrou que as condições de acesso à base de dados
+influenciaram o desempenho dos nós físicos. Como os ambientes
+diferem em vários aspetos, não é possível atribuir a diferença
+observada a um único fator.
+
+\section{Trabalho futuro}
+Pretende-se avaliar outras cargas e configurações e medir
+separadamente os tempos de comunicação pela rede e de execução
+na base de dados. Uma base de dados num computador separado
+em ambas as montagens permitiria comparar condições de acesso
+mais semelhantes.
+
+\section{Declaração de uso de IA.}
+Utilizei o ChatGPT como apoio ao desenvolvimento do backend,
+à preparação dos scripts, à análise dos resultados e à
+formulação e revisão de partes do texto do artigo.
+\clearpage
+\begin{thebibliography}{8}
+
+\bibitem{oracleAtomic}
+Oracle.
+\href{https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html}
+{AtomicInteger, Java SE 21}.
+
+\bibitem{postgresRanges}
+PostgreSQL.
+\href{https://www.postgresql.org/docs/17/rangetypes.html}
+{Range Types, PostgreSQL 17}.
+
+\bibitem{k6Metrics}
+Grafana Labs.
+\href{https://grafana.com/docs/k6/latest/using-k6/metrics/}
+{Metrics, Grafana k6}.
+
+\bibitem{prequal}
+Bartek Wydrowski, Robert Kleinberg, Stephen M. Rumble
+e Aaron Archer.
+\textit{Load is not what you should balance: Introducing
+Prequal}. NSDI, 2024.
+\href{https://www.usenix.org/conference/nsdi24/presentation/wydrowski}
+{USENIX}.
+
+\bibitem{heterogeneous}
+\textit{Scalable Load Balancing in the Presence of
+Heterogeneous Servers}, 2020.
+\href{https://arxiv.org/abs/2006.13987}
+{arXiv:2006.13987}.
+
+\bibitem{georges}
+Andy Georges, Dries Buytaert e Lieven Eeckhout.
+\textit{Statistically Rigorous Java Performance Evaluation}.
+OOPSLA, 2007.
+\href{https://biblio.ugent.be/publication/417084}
+{Publicação}.
+
+\bibitem{felter}
+Wesley Felter, Alexandre Ferreira, Ram Rajamony
+e Juan Rubio.
+\textit{An Updated Performance Comparison of Virtual
+Machines and Linux Containers}. ISPASS, 2015.
+\href{https://research.ibm.com/publications/an-updated-performance-comparison-of-virtual-machines-and-linux-containers}
+{IBM Research}.
+
+\bibitem{k6Model}
+Grafana Labs.
+\href{https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/}
+{Open and closed models, k6 documentation}.
+
+\bibitem{postgresPipeline}
+PostgreSQL.
+\href{https://www.postgresql.org/docs/17/libpq-pipeline-mode.html}
+{Pipeline Mode, PostgreSQL 17}.
+
+
+\end{thebibliography}
+
+\end{document}
